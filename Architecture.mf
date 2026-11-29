@@ -1,0 +1,6 @@
+# CollabSpace — System Architecture
+
+> Note: Complete architecture documentation is maintained at [`Architecture.md`](file:///d:/CollabSpace/Architecture.md).
+
+Please refer to:
+👉 **[Architecture.md](file:///d:/CollabSpace/Architecture.md)**
