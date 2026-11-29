@@ -160,46 +160,46 @@ export function ProductDashboardPreview() {
         whileInView={{ opacity: 1, scale: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="relative rounded-lg border border-border bg-card shadow-21 overflow-hidden"
+        className="relative rounded-2xl md:rounded-3xl border-2 border-neutral-800/40 dark:border-neutral-700/60 skeuo-chassis-light dark:skeuo-chassis-dark shadow-[0_24px_50px_-8px_rgba(0,0,0,0.35)] overflow-hidden"
       >
         {/* Top Window Bar */}
-        <div className="flex h-11 items-center justify-between border-b border-border/60 bg-muted/40 px-4 text-xs text-muted-foreground">
+        <div className="flex h-11 items-center justify-between border-b border-black/10 dark:border-white/10 bg-gradient-to-r from-neutral-200 via-neutral-100 to-neutral-200 dark:from-neutral-800 dark:via-neutral-850 dark:to-neutral-800 px-4 text-xs text-muted-foreground shadow-sm">
           <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-destructive/60" />
-            <span className="h-3 w-3 rounded-full bg-amber-500/60" />
-            <span className="h-3 w-3 rounded-full bg-emerald-500/60" />
-            <span className="ml-3 font-mono text-[11px] text-muted-foreground/80 hidden sm:inline">
+            <span className="h-3 w-3 rounded-full skeuo-led-red" />
+            <span className="h-3 w-3 rounded-full skeuo-led-orange" />
+            <span className="h-3 w-3 rounded-full skeuo-led-green" />
+            <span className="ml-3 font-mono text-[11px] text-neutral-600 dark:text-neutral-400 font-semibold hidden sm:inline">
               collabspace.app / acme-inc / engineering-tracker
             </span>
           </div>
 
-          <div className="flex items-center gap-1 bg-background/80 rounded-lg p-0.5 border shadow-subtle">
+          <div className="flex items-center gap-1.5 p-1 rounded-xl skeuo-groove-inset-light dark:skeuo-groove-inset">
             <button
               onClick={() => setActiveTab('kanban')}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
+              className={`px-3 py-1 rounded-lg text-[11px] font-bold tracking-wide transition-all ${
                 activeTab === 'kanban'
-                  ? 'bg-primary text-primary-foreground shadow-subtle'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'skeuo-button-dark is-pressed text-white shadow-sm'
+                  : 'text-neutral-500 hover:text-foreground'
               }`}
             >
               Sprint Kanban
             </button>
             <button
               onClick={() => setActiveTab('chat')}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
+              className={`px-3 py-1 rounded-lg text-[11px] font-bold tracking-wide transition-all ${
                 activeTab === 'chat'
-                  ? 'bg-primary text-primary-foreground shadow-subtle'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'skeuo-button-dark is-pressed text-white shadow-sm'
+                  : 'text-neutral-500 hover:text-foreground'
               }`}
             >
               Live Channels
             </button>
             <button
               onClick={() => setActiveTab('docs')}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
+              className={`px-3 py-1 rounded-lg text-[11px] font-bold tracking-wide transition-all ${
                 activeTab === 'docs'
-                  ? 'bg-primary text-primary-foreground shadow-subtle'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'skeuo-button-dark is-pressed text-white shadow-sm'
+                  : 'text-neutral-500 hover:text-foreground'
               }`}
             >
               Collaborative Docs

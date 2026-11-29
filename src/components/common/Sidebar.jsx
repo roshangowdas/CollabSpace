@@ -161,7 +161,7 @@ export function Sidebar({ isOpen, onClose, className }) {
           <button
             type="button"
             onClick={() => {}}
-            className="flex w-full items-center justify-between rounded-md border border-sidebar-border bg-background/60 px-2.5 py-1.5 text-xs text-muted-foreground shadow-subtle hover:bg-background hover:text-foreground transition-all duration-150"
+            className="flex w-full items-center justify-between rounded-lg border border-sidebar-border bg-background/80 px-2.5 py-1.5 text-xs text-muted-foreground shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.08)] dark:shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] hover:bg-background hover:text-foreground transition-all duration-150"
           >
             <div className="flex items-center gap-2">
               <Search className="h-3.5 w-3.5" />
@@ -189,9 +189,9 @@ export function Sidebar({ isOpen, onClose, className }) {
                   to={item.href}
                   onClick={() => onClose && onClose()}
                   className={cn(
-                    'group flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors duration-150',
+                    'group flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all duration-150',
                     isActive
-                      ? 'bg-sidebar-accent text-sidebar-primary font-semibold shadow-subtle'
+                      ? 'skeuo-groove-inset-light dark:skeuo-groove-inset text-foreground font-bold border border-black/10 dark:border-white/10'
                       : 'text-sidebar-foreground hover:bg-sidebar-accent/70 hover:text-foreground'
                   )}
                 >
@@ -200,7 +200,7 @@ export function Sidebar({ isOpen, onClose, className }) {
                       className={cn(
                         'h-4 w-4 shrink-0 transition-colors',
                         isActive
-                          ? 'text-brand'
+                          ? 'text-[#FF4D2D]'
                           : 'text-muted-foreground group-hover:text-foreground'
                       )}
                     />

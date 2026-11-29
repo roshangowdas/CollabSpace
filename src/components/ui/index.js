@@ -15,3 +15,6 @@ export * from './EmptyState'
 export * from './ErrorState'
 export * from './Tooltip'
 export * from './PasswordStrengthIndicator'
+export * from './SkeuoKnob'
+export * from './SkeuoFader'
+

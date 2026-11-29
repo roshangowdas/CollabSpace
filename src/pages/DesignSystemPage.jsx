@@ -60,7 +60,9 @@ import {
   EmptyState,
   ErrorState,
   Tooltip,
-  PasswordStrengthIndicator
+  PasswordStrengthIndicator,
+  SkeuoKnob,
+  SkeuoFader
 } from '@/components/ui'
 
 export function DesignSystemPage() {
@@ -71,9 +73,13 @@ export function DesignSystemPage() {
   const [selectedRole, setSelectedRole] = useState('engineer')
   const [sampleError, setSampleError] = useState(false)
   const [demoPassword, setDemoPassword] = useState('Pass123!')
+  const [demoKnob, setDemoKnob] = useState(72)
+  const [demoOrangeKnob, setDemoOrangeKnob] = useState(105)
+  const [demoFader, setDemoFader] = useState(60)
 
   const tabs = [
     { id: 'all', label: 'All Components' },
+    { id: 'skeuo', label: '🎛️ Skeuomorphic Hardware' },
     { id: 'foundations', label: 'Color & Typography' },
     { id: 'buttons', label: 'Buttons & Badges' },
     { id: 'forms', label: 'Form Controls' },
@@ -163,6 +169,126 @@ export function DesignSystemPage() {
 
       {/* Main Preview Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 space-y-16">
+        
+        {/* SKEUOMORPHIC HARDWARE SYSTEM (Audio Gear / Analog Studio Aesthetic) */}
+        {(activeTab === 'all' || activeTab === 'skeuo') && (
+          <section className="space-y-8">
+            <div className="border-b pb-4">
+              <div className="inline-flex items-center gap-2 rounded-full skeuo-button-orange px-3 py-1 text-xs font-bold text-white mb-2 shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                Featured Flagship UI
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                What is Skeuomorphism? Tactile Studio Hardware
+              </h2>
+              <p className="text-sm text-muted-foreground mt-1 max-w-3xl">
+                Tactile controls and precision hardware aesthetic. Featuring realistic 3D rotary dials, tactile push-buttons, recessed grooved faders, glowing status LEDs, and physical pill toggles with embossed grip ribs.
+              </p>
+            </div>
+
+            {/* Modular Hardware Controls Breakdown Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+              
+              {/* 1. Rotary Dials */}
+              <div className="skeuo-chassis-light dark:skeuo-chassis-dark p-6 rounded-2xl flex flex-col justify-between items-center text-center">
+                <div className="w-full text-left mb-4">
+                  <h4 className="text-sm font-bold tracking-tight">Rotary Dial Controls</h4>
+                  <p className="text-xs text-muted-foreground">3D conical cylinder with dish recess & tick scale</p>
+                </div>
+                <div className="flex items-center justify-around w-full py-4">
+                  <SkeuoKnob
+                    value={demoKnob}
+                    min={0}
+                    max={100}
+                    onChange={setDemoKnob}
+                    label="LEFT"
+                    sublabel="GAIN"
+                    chassis="light"
+                  />
+                  <SkeuoKnob
+                    value={demoOrangeKnob}
+                    min={0}
+                    max={150}
+                    onChange={setDemoOrangeKnob}
+                    label="RIGHT"
+                    sublabel="MIX"
+                    chassis="orange"
+                  />
+                </div>
+                <p className="text-[11px] font-mono text-muted-foreground mt-2">
+                  Drag vertically or scroll wheel to rotate
+                </p>
+              </div>
+
+              {/* 2. Tactile Pill Switches & Faders */}
+              <div className="skeuo-chassis-light dark:skeuo-chassis-dark p-6 rounded-2xl flex flex-col justify-between">
+                <div>
+                  <h4 className="text-sm font-bold tracking-tight">Pill Switches & Grooved Faders</h4>
+                  <p className="text-xs text-muted-foreground">Embossed 3-rib grip thumb (|||) & sunken track</p>
+                </div>
+                <div className="space-y-6 py-4">
+                  <div className="flex items-center justify-between p-3 rounded-xl skeuo-groove-inset-light dark:skeuo-groove-inset">
+                    <span className="text-xs font-bold uppercase tracking-wider font-mono">REALTIME SYNC</span>
+                    <Switch
+                      checked={switchState}
+                      onCheckedChange={setSwitchState}
+                      size="default"
+                      variant="skeuo"
+                    />
+                  </div>
+                  <SkeuoFader
+                    value={demoFader}
+                    min={0}
+                    max={100}
+                    onChange={setDemoFader}
+                    label="MASTER FADER"
+                    unit=" dB"
+                  />
+                </div>
+                <p className="text-[11px] font-mono text-muted-foreground">
+                  Recessed groove with 3D metallic fader cap
+                </p>
+              </div>
+
+              {/* 3. Hardware Push Buttons & LED Beacons */}
+              <div className="skeuo-chassis-light dark:skeuo-chassis-dark p-6 rounded-2xl flex flex-col justify-between">
+                <div>
+                  <h4 className="text-sm font-bold tracking-tight">Mechanical Push Buttons</h4>
+                  <p className="text-xs text-muted-foreground">Specular highlight, extruded shadow, depressed click</p>
+                </div>
+                <div className="space-y-3 py-3">
+                  <div className="flex flex-wrap gap-2">
+                    <Button variant="skeuo" size="sm">
+                      LINK
+                    </Button>
+                    <Button variant="skeuo-dark" size="sm">
+                      PING PONG
+                    </Button>
+                    <Button variant="skeuo-orange" size="sm">
+                      DEPLOY
+                    </Button>
+                  </div>
+                  <div className="flex items-center gap-3 pt-2">
+                    <Button variant="skeuo" size="sm" led ledColor="green">
+                      Online
+                    </Button>
+                    <Button variant="skeuo" size="sm" led ledColor="orange">
+                      Standby
+                    </Button>
+                    <Button variant="skeuo" size="sm" led ledColor="blue">
+                      Syncing
+                    </Button>
+                  </div>
+                </div>
+                <p className="text-[11px] font-mono text-muted-foreground">
+                  Mechanical tactile active press states
+                </p>
+              </div>
+
+            </div>
+          </section>
+        )}
+
         {/* 1. FOUNDATIONS */}
         {(activeTab === 'all' || activeTab === 'foundations') && (
           <section className="space-y-8">

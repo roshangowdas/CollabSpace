@@ -88,18 +88,18 @@ export function FeatureOverview() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: index * 0.05 }}
               >
-                <Card className="h-full border-border/80 bg-card hover:border-brand/40 hover:shadow-subtle transition-all duration-200">
+                <Card variant="skeuo" className="h-full border border-black/10 dark:border-white/10 hover:-translate-y-1 hover:shadow-skeuo-outer transition-all duration-200">
                   <CardHeader className="p-6 pb-3 space-y-3">
                     <div className="flex items-center justify-between">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl skeuo-button-tactile dark:skeuo-button-dark text-[#FF4D2D]">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <Badge variant="secondary" size="sm" className="font-mono text-[10px]">
+                      <Badge variant="skeuo" size="sm" className="font-mono text-[10px]">
                         {feat.badge}
                       </Badge>
                     </div>
 
-                    <CardTitle className="text-lg font-semibold tracking-tight text-foreground pt-1">
+                    <CardTitle className="text-lg font-bold tracking-tight text-foreground pt-1">
                       {feat.title}
                     </CardTitle>
                   </CardHeader>

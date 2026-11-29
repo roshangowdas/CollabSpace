@@ -7,6 +7,9 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card'
 import { Input } from '@/components/ui/Input'
 import { Avatar } from '@/components/ui/Avatar'
 import { Checkbox } from '@/components/ui/Checkbox'
+import { Switch } from '@/components/ui/Switch'
+import { SkeuoKnob } from '@/components/ui/SkeuoKnob'
+import { SkeuoFader } from '@/components/ui/SkeuoFader'
 
 describe('UI Component Library Suite (React Testing Library)', () => {
   describe('Button Component', () => {
@@ -127,6 +130,60 @@ describe('UI Component Library Suite (React Testing Library)', () => {
       )
 
       expect(checkbox).toBeChecked()
+    })
+  })
+
+  describe('Skeuomorphic Controls Suite', () => {
+    it('renders Skeuo Switch with 3-rib pill thumb and toggles checked state', () => {
+      const handleToggle = vi.fn()
+      render(
+        <Switch
+          id="realtime-switch"
+          label="Realtime Engine"
+          checked={false}
+          onCheckedChange={handleToggle}
+          variant="skeuo"
+        />
+      )
+
+      const toggleBtn = screen.getByRole('switch')
+      expect(toggleBtn).toBeInTheDocument()
+      expect(toggleBtn).toHaveAttribute('aria-checked', 'false')
+
+      fireEvent.click(toggleBtn)
+      expect(handleToggle).toHaveBeenCalledWith(true)
+    })
+
+    it('renders SkeuoKnob with label, sublabel, and value', () => {
+      render(
+        <SkeuoKnob
+          value={75}
+          min={0}
+          max={100}
+          label="LEFT"
+          sublabel="VELOCITY"
+          unit=" pts"
+          chassis="light"
+        />
+      )
+
+      expect(screen.getByText('LEFT')).toBeInTheDocument()
+      expect(screen.getByText(/75 pts • VELOCITY/i)).toBeInTheDocument()
+    })
+
+    it('renders SkeuoFader with label and unit', () => {
+      render(
+        <SkeuoFader
+          value={60}
+          min={0}
+          max={100}
+          label="GAIN"
+          unit="%"
+        />
+      )
+
+      expect(screen.getByText('GAIN')).toBeInTheDocument()
+      expect(screen.getByText('60%')).toBeInTheDocument()
     })
   })
 })

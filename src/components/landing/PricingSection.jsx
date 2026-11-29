@@ -9,7 +9,7 @@ import {
   HelpCircle,
   Zap
 } from 'lucide-react'
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button, Badge } from '@/components/ui'
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Button, Badge, Switch } from '@/components/ui'
 
 export function PricingSection() {
   const [isAnnual, setIsAnnual] = useState(true)
@@ -87,38 +87,33 @@ export function PricingSection() {
             Simple, predictable pricing with zero hidden fees. Clearly labelled sample tiers designed for demonstration and evaluation.
           </p>
 
-          {/* Billing Interval Switcher */}
-          <div className="flex items-center justify-center gap-3 pt-4">
+          {/* Billing Interval Switcher with Skeuomorphic Pill Switch */}
+          <div className="flex items-center justify-center gap-4 pt-4 select-none">
             <span
-              className={`text-xs font-medium cursor-pointer ${
+              className={`text-xs font-semibold uppercase tracking-wider cursor-pointer ${
                 !isAnnual ? 'text-foreground font-bold' : 'text-muted-foreground'
               }`}
               onClick={() => setIsAnnual(false)}
             >
-              Monthly Billing
+              Monthly
             </span>
 
-            <button
-              type="button"
-              onClick={() => setIsAnnual(!isAnnual)}
-              className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-primary"
-            >
-              <span
-                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-background shadow-lg ring-0 transition duration-200 ease-in-out ${
-                  isAnnual ? 'translate-x-5' : 'translate-x-0'
-                }`}
-              />
-            </button>
+            <Switch
+              checked={isAnnual}
+              onCheckedChange={setIsAnnual}
+              size="default"
+              variant="skeuo"
+            />
 
-            <div className="flex items-center gap-1.5 cursor-pointer" onClick={() => setIsAnnual(true)}>
+            <div className="flex items-center gap-2 cursor-pointer" onClick={() => setIsAnnual(true)}>
               <span
-                className={`text-xs font-medium ${
-                  isAnnual ? 'text-foreground font-bold' : 'text-muted-foreground'
+                className={`text-xs font-semibold uppercase tracking-wider ${
+                  isAnnual ? 'text-[#FF4D2D] font-bold' : 'text-muted-foreground'
                 }`}
               >
-                Annual Billing
+                Annual
               </span>
-              <Badge variant="brand" size="sm" className="text-[10px]">
+              <Badge variant="skeuo-orange" size="sm" className="text-[10px]">
                 Save 20%
               </Badge>
             </div>
@@ -139,15 +134,16 @@ export function PricingSection() {
                 className="flex"
               >
                 <Card
-                  className={`flex flex-col justify-between w-full p-6 sm:p-8 transition-all duration-200 ${
+                  variant="skeuo"
+                  className={`flex flex-col justify-between w-full p-6 sm:p-8 transition-all duration-200 border-2 ${
                     p.highlight
-                      ? 'border-brand ring-1 ring-brand shadow-modal bg-card relative'
-                      : 'border-border/80 bg-card hover:border-brand/40 shadow-subtle'
+                      ? 'border-[#FF4D2D] shadow-[0_16px_36px_rgba(232,54,13,0.25)] relative ring-1 ring-[#FF4D2D]/40'
+                      : 'border-black/10 dark:border-white/10'
                   }`}
                 >
                   {p.highlight && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                      <Badge variant="brand" size="sm" className="shadow-subtle">
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+                      <Badge variant="skeuo-orange" size="sm" className="shadow-md">
                         <Sparkles className="h-3 w-3 mr-1" />
                         Most Popular
                       </Badge>
@@ -159,7 +155,7 @@ export function PricingSection() {
                       <div className="flex items-center justify-between">
                         <h3 className="text-lg font-bold text-foreground">{p.name}</h3>
                         {!p.highlight && (
-                          <Badge variant="secondary" size="sm">
+                          <Badge variant="skeuo" size="sm">
                             {p.badge}
                           </Badge>
                         )}
@@ -171,7 +167,7 @@ export function PricingSection() {
                       <span className="text-4xl font-extrabold text-foreground">
                         ${price}
                       </span>
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-xs text-muted-foreground font-mono">
                         {p.monthlyPrice === 0 ? 'forever' : '/ user / month'}
                       </span>
                     </div>
@@ -181,7 +177,7 @@ export function PricingSection() {
                       <ul className="space-y-2 text-xs text-muted-foreground">
                         {p.features.map((feat) => (
                           <li key={feat} className="flex items-start gap-2">
-                            <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                            <Check className="h-4 w-4 text-[#FF4D2D] shrink-0 mt-0.5" />
                             <span>{feat}</span>
                           </li>
                         ))}
@@ -192,7 +188,7 @@ export function PricingSection() {
                   <div className="pt-8">
                     <Link to="/register" className="w-full block">
                       <Button
-                        variant={p.highlight ? 'brand' : 'outline'}
+                        variant={p.highlight ? 'skeuo-orange' : 'skeuo'}
                         className="w-full"
                         size="lg"
                         rightIcon={ArrowRight}

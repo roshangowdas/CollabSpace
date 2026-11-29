@@ -66,13 +66,13 @@ export function HowItWorks() {
                 transition={{ duration: 0.35, delay: index * 0.1 }}
                 className="relative"
               >
-                <Card className="h-full border-border/80 bg-card p-6 flex flex-col justify-between space-y-6 hover:border-brand/40 transition-colors">
+                <Card variant="skeuo" className="h-full border border-black/10 dark:border-white/10 p-6 flex flex-col justify-between space-y-6 hover:-translate-y-1 hover:shadow-skeuo-outer transition-all duration-200">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-2xl font-extrabold text-brand/40">
+                      <span className="font-mono text-2xl font-extrabold text-[#FF4D2D]/60">
                         {s.step}
                       </span>
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-subtle">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl skeuo-button-tactile dark:skeuo-button-dark text-[#FF4D2D]">
                         <Icon className="h-5 w-5" />
                       </div>
                     </div>
@@ -88,7 +88,7 @@ export function HowItWorks() {
 
                   <div className="pt-2 border-t border-border/60 flex items-center justify-between text-xs">
                     <span className="text-muted-foreground font-medium">Outcome:</span>
-                    <Badge variant="brand" size="sm">
+                    <Badge variant="skeuo" size="sm">
                       {s.highlight}
                     </Badge>
                   </div>

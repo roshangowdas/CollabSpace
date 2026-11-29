@@ -25,6 +25,12 @@ const badgeVariants = cva(
           'border border-sky-500/20 bg-sky-500/10 text-sky-700 dark:text-sky-400',
         muted:
           'border border-transparent bg-muted text-muted-foreground',
+        skeuo:
+          'border border-black/10 dark:border-white/10 bg-gradient-to-b from-white via-neutral-100 to-neutral-200 dark:from-neutral-800 dark:via-neutral-850 dark:to-neutral-900 text-foreground shadow-[0_1.5px_3px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.8)] font-semibold',
+        'skeuo-orange':
+          'border border-white/20 bg-gradient-to-b from-[#FF5E3B] to-[#E8360D] text-white shadow-[0_2px_4px_rgba(232,54,13,0.35),inset_0_1px_1px_rgba(255,255,255,0.5)] font-bold',
+        'skeuo-dark':
+          'border border-black/40 bg-gradient-to-b from-neutral-800 via-neutral-850 to-neutral-900 text-neutral-200 shadow-[0_2px_4px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.2)] font-semibold',
       },
       size: {
         default: 'px-2.5 py-0.5 text-xs',

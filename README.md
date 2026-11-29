@@ -10,7 +10,7 @@
 
   <!-- Premium 3D Badges Grid -->
   <p align="center">
-    <a href="#-verification--testing"><img src="https://img.shields.io/badge/Unit_Tests-82%2F82_Passing-10b981?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest Tests" /></a>
+    <a href="#-verification--testing"><img src="https://img.shields.io/badge/Unit_Tests-85%2F85_Passing-10b981?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest Tests" /></a>
     <a href="#security-audit-status"><img src="https://img.shields.io/badge/Security_Audit-17%2F17_Hardened-6366f1?style=for-the-badge&logo=shield&logoColor=white" alt="Security Hardening" /></a>
     <a href="#tech-stack"><img src="https://img.shields.io/badge/Frontend-React_18_%2B_Vite-06b6d4?style=for-the-badge&logo=react&logoColor=white" alt="React Vite" /></a>
     <a href="#database--real-time-infrastructure"><img src="https://img.shields.io/badge/Backend-Supabase_PostgreSQL-3ecf8e?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" /></a>
@@ -52,7 +52,7 @@
 | **Real-Time Data** | Supabase Realtime, Hocuspocus CRDT | WebSockets, live user presence, typing indicators, conflict-free merges |
 | **State & Cache** | TanStack React Query v5 | Server state caching, optimistic updates, background hydration |
 | **Forms & Security** | React Hook Form, Zod, DOMPurify logic | Sliding-window rate limiting, input sanitization, strict XSS protection |
-| **Testing** | Vitest, React Testing Library, Playwright, k6 | 82 unit tests, 17 security tests, 30 multi-viewport E2E tests, 1,000 VU load test |
+| **Testing** | Vitest, React Testing Library, Playwright, k6 | 85 unit tests, 17 security tests, 30 multi-viewport E2E tests, 1,000 VU load test |
 
 ---
 
@@ -728,7 +728,7 @@ npm run server
 CollabSpace includes a robust, automated test suite covering unit tests, security audits, and multi-viewport end-to-end flows:
 
 ```bash
-# Run unit and integration tests (82 passing tests)
+# Run unit and integration tests (85 passing tests)
 npm test
 
 # Run the 17-point automated security audit
@@ -749,15 +749,15 @@ npm run build
 
 ```
 Test Files  10 passed (10)
-     Tests  82 passed (82)
+     Tests  85 passed (85)
    Results  100% Passing
 
  ✓ src/test/collaboration.test.js  (12 tests) - CRDT document merging & presence
  ✓ src/test/tasks.test.js          (11 tests) - Task CRUD & status transitions
+ ✓ src/test/ui-components.test.jsx (11 tests) - Buttons, Knobs, Faders, Switch, Modal
  ✓ src/test/security.test.js       (8 tests)  - Rate limiting, sanitization & HMAC
  ✓ src/test/files.test.js          (8 tests)  - File validation & upload flows
  ✓ src/test/workspaces.test.js     (8 tests)  - Multi-tenant workspace RBAC
- ✓ src/test/ui-components.test.jsx (8 tests)  - Button, Input, Modal, Badge
  ✓ src/test/projects.test.js       (7 tests)  - Project lifecycle & member assign
  ✓ src/test/analytics.test.js      (7 tests)  - Real-time KPI calculations
  ✓ src/test/auth.test.js           (7 tests)  - Rate limiting & input handling
@@ -804,7 +804,7 @@ CollabSpace is completely **open source**! We warmly welcome contributors from a
 2. npm install
 3. cp .env.example .env     # Add your Supabase credentials
 4. npm run dev             # Frontend on localhost:5173
-5. npm test                # Verify all 82 unit tests pass
+5. npm test                # Verify all 85 unit tests pass
 ```
 
 > 📘 **Detailed Contributing Guide**:  

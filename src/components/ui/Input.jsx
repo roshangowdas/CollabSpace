@@ -35,9 +35,9 @@ export const Input = React.forwardRef(
             type={actualType}
             disabled={disabled}
             className={cn(
-              'flex h-9 w-full rounded-md border border-input bg-background px-3 py-1.5 text-sm shadow-subtle transition-all duration-150',
+              'flex h-9 w-full rounded-md border border-input bg-background px-3 py-1.5 text-sm shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_2px_4px_rgba(0,0,0,0.35)] transition-all duration-150',
               'placeholder:text-muted-foreground/70',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:border-input',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:border-input focus-visible:shadow-[inset_0_1px_2px_rgba(0,0,0,0.1)]',
               'disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-muted/50',
               '[&::-ms-reveal]:hidden [&::-ms-clear]:hidden',
               LeftIcon && 'pl-9',

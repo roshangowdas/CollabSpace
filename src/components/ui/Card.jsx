@@ -1,13 +1,26 @@
 import React from 'react'
 import { cn } from '@/utils/cn'
 
-export const Card = React.forwardRef(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn('rounded-lg border bg-card text-card-foreground shadow-sm', className)}
-    {...props}
-  />
-))
+export const Card = React.forwardRef(
+  ({ className, variant = 'default', children, ...props }, ref) => {
+    return (
+      <div
+        ref={ref}
+        className={cn(
+          'transition-all duration-200',
+          variant === 'default' && 'rounded-lg border bg-card text-card-foreground shadow-sm',
+          variant === 'skeuo' && 'skeuo-chassis-light dark:skeuo-chassis-dark rounded-2xl text-card-foreground',
+          variant === 'deck' && 'skeuo-chassis-light dark:skeuo-chassis-dark rounded-3xl p-1',
+          variant === 'orange' && 'skeuo-chassis-orange rounded-2xl text-white',
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </div>
+    )
+  }
+)
 Card.displayName = 'Card'
 
 export const CardHeader = React.forwardRef(({ className, ...props }, ref) => (
@@ -38,4 +51,3 @@ export const CardFooter = React.forwardRef(({ className, ...props }, ref) => (
   <div ref={ref} className={cn('flex items-center p-6 pt-0', className)} {...props} />
 ))
 CardFooter.displayName = 'CardFooter'
-
