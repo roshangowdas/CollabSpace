@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#141519" />
+      <stop offset="50%" stop-color="#101114" />
+      <stop offset="100%" stop-color="#090A0D" />
+    </linearGradient>
+
+    <!-- Grid Pattern -->
+    <pattern id="ogGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#222329" stroke-width="0.7" stroke-opacity="0.4" />
+      <circle cx="30" cy="30" r="1.2" fill="#FF4D2D" fill-opacity="0.2" />
+    </pattern>
+
+    <!-- Brand Icon Gradient -->
+    <linearGradient id="brandGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF5E3A" />
+      <stop offset="50%" stop-color="#FF4D2D" />
+      <stop offset="100%" stop-color="#D93818" />
+    </linearGradient>
+
+    <!-- Radial Glow Behind Logo -->
+    <radialGradient id="glowBrand" cx="20%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#FF4D2D" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#FF4D2D" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Card Shadow -->
+    <filter id="ogShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <!-- Background Surface -->
+  <rect width="1200" height="630" fill="url(#bgGrad)" />
+  <rect width="1200" height="630" fill="url(#ogGrid)" />
+  <rect width="1200" height="630" fill="url(#glowBrand)" />
+
+  <!-- Outer Beveled Border -->
+  <rect x="15" y="15" width="1170" height="600" rx="20" fill="none" stroke="#26272F" stroke-width="2" />
+
+  <!-- TOP BADGE -->
+  <g transform="translate(80, 70)">
+    <rect width="210" height="32" rx="16" fill="#1C1816" stroke="#FF4D2D" stroke-width="1.2" />
+    <circle cx="16" cy="16" r="4" fill="#22C55E" />
+    <text x="28" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ECECEA" letter-spacing="1">
+      TACTILE OS • PRODUCTION READY
+    </text>
+  </g>
+
+  <!-- BRAND LOGO & TITLE -->
+  <g transform="translate(80, 130)">
+    <!-- Brand Icon -->
+    <rect width="76" height="76" rx="20" fill="url(#brandGrad)" filter="url(#ogShadow)" />
+    <line x1="16" y1="2" x2="60" y2="2" stroke="#FFFFFF" stroke-opacity="0.5" stroke-linecap="round" stroke-width="2" />
+    <g transform="translate(18, 18)" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <polygon points="20 3 37 12 20 21 3 12" />
+      <polyline points="3 20 20 29 37 20" />
+      <polyline points="3 28 20 37 37 28" />
+    </g>
+
+    <!-- Text Header -->
+    <text x="100" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800" fill="#FFFFFF" letter-spacing="-1">
+      Collab<tspan fill="#FF4D2D">Space</tspan>
+    </text>
+    <text x="104" y="74" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="600" fill="#8E8E93" letter-spacing="2">
+      THE REAL-TIME TEAM OPERATING SYSTEM
+    </text>
+  </g>
+
+  <!-- SUBTITLE DESCRIPTION -->
+  <text x="80" y="275" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="400" fill="#D1D5DB" line-height="1.5">
+    A high-velocity, real-time collaboration SaaS platform engineered for modern product squads.
+  </text>
+  <text x="80" y="312" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400" fill="#9CA3AF">
+    Sprint Kanban, CRDT Collaborative Docs, Infinite Whiteboards, Project Chat, and 100% RLS Security.
+  </text>
+
+  <!-- FEATURE CARDS ROW -->
+  <g transform="translate(80, 360)">
+    <!-- Pill 1: Sprint Kanban -->
+    <g transform="translate(0, 0)">
+      <rect width="235" height="110" rx="12" fill="#18191E" stroke="#2F3138" stroke-width="1.5" filter="url(#ogShadow)" />
+      <rect x="16" y="16" width="36" height="36" rx="8" fill="#2E1610" stroke="#FF4D2D" stroke-width="1" />
+      <text x="34" y="39" text-anchor="middle" font-size="18">📌</text>
+      <text x="62" y="32" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Sprint Kanban</text>
+      <text x="62" y="48" font-family="system-ui, sans-serif" font-size="11" fill="#FF8566">@dnd-kit • Fractional</text>
+      <text x="16" y="86" font-family="'JetBrains Mono', monospace" font-size="11" fill="#8E8E93">Optimistic 0ms UI</text>
+    </g>
+
+    <!-- Pill 2: CRDT Docs -->
+    <g transform="translate(255, 0)">
+      <rect width="235" height="110" rx="12" fill="#18191E" stroke="#2F3138" stroke-width="1.5" filter="url(#ogShadow)" />
+      <rect x="16" y="16" width="36" height="36" rx="8" fill="#0C1D21" stroke="#26D0CE" stroke-width="1" />
+      <text x="34" y="39" text-anchor="middle" font-size="18">📝</text>
+      <text x="62" y="32" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">CRDT Docs</text>
+      <text x="62" y="48" font-family="system-ui, sans-serif" font-size="11" fill="#7BE5E3">Tiptap • Yjs Engine</text>
+      <text x="16" y="86" font-family="'JetBrains Mono', monospace" font-size="11" fill="#8E8E93">Conflict-free co-edit</text>
+    </g>
+
+    <!-- Pill 3: Infinite Whiteboard -->
+    <g transform="translate(510, 0)">
+      <rect width="235" height="110" rx="12" fill="#18191E" stroke="#2F3138" stroke-width="1.5" filter="url(#ogShadow)" />
+      <rect x="16" y="16" width="36" height="36" rx="8" fill="#1A152E" stroke="#8B5CF6" stroke-width="1" />
+      <text x="34" y="39" text-anchor="middle" font-size="18">🎨</text>
+      <text x="62" y="32" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Whiteboard</text>
+      <text x="62" y="48" font-family="system-ui, sans-serif" font-size="11" fill="#C4B5FD">Infinite Canvas</text>
+      <text x="16" y="86" font-family="'JetBrains Mono', monospace" font-size="11" fill="#8E8E93">Delta broadcasting</text>
+    </g>
+
+    <!-- Pill 4: Supabase RLS -->
+    <g transform="translate(765, 0)">
+      <rect width="275" height="110" rx="12" fill="#18191E" stroke="#2F3138" stroke-width="1.5" filter="url(#ogShadow)" />
+      <rect x="16" y="16" width="36" height="36" rx="8" fill="#0C2517" stroke="#10B981" stroke-width="1" />
+      <text x="34" y="39" text-anchor="middle" font-size="18">🛡️</text>
+      <text x="62" y="32" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">100% PostgreSQL RLS</text>
+      <text x="62" y="48" font-family="system-ui, sans-serif" font-size="11" fill="#6EE7B7">16 Tables Hardened</text>
+      <text x="16" y="86" font-family="'JetBrains Mono', monospace" font-size="11" fill="#8E8E93">Private Storage Buckets</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM FOOTER METADATA -->
+  <g transform="translate(80, 540)">
+    <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="500" fill="#73736F">
+      STACK: React 18 • Vite • Tailwind CSS • Supabase • Node.js CRDT • Hoy Design System
+    </text>
+    <text x="1040" y="0" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="#FF4D2D">
+      collabspace.dev
+    </text>
+  </g>
+</svg>
