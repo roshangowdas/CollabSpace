@@ -70,10 +70,23 @@ Click any interactive module below to reveal its architectural specifications, d
 - **Multi-Factor Filtering**: Live instant search, project attribution, priority flags (Low, Medium, High, Urgent), and status columns (`Todo`, `In Progress`, `In Review`, `Completed`).
 - **Slide-Over Task Drawer**: Deep dive into subtasks, attachments, and real-time comment threads.
 
-```
-[Backlog / Todo] ───( Drag & Drop )───► [In Progress] ───► [In Review] ───► [Completed]
-        ▲                                                                           │
-        └─────────────────────── Realtime Sync (PostgreSQL CDC) ────────────────────┘
+<div align="center">
+  <img src="assets/collabspace-kanban-flow-3d.svg" width="100%" alt="CollabSpace Sprint Kanban Real-Time Lifecycle Flow" />
+</div>
+
+<br/>
+
+```mermaid
+flowchart LR
+    A["📋 Backlog / Todo"] -->|"Drag & Drop (@dnd-kit)"| B["⚡ In Progress"]
+    B -->|"Fractional Re-order"| C["🔍 In Review"]
+    C -->|"Review & Approval"| D["✅ Completed"]
+    D -.->|"⚡ Realtime Sync (PostgreSQL CDC)"| A
+
+    style A fill:#222220,stroke:#585855,stroke-width:2px,color:#ECECEA
+    style B fill:#2E1610,stroke:#FF4D2D,stroke-width:2px,color:#FFA38F
+    style C fill:#0E2328,stroke:#26D0CE,stroke-width:2px,color:#7BE5E3
+    style D fill:#0F281B,stroke:#10B981,stroke-width:2px,color:#A7F3D0
 ```
 </details>
 
