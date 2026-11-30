@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 170" width="100%" height="100%">
+  <defs>
+    <!-- Card Drop Shadows -->
+    <filter id="swatchShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.6" />
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <!-- Outer Enclosure -->
+  <rect x="2" y="2" width="876" height="166" rx="14" fill="#121316" stroke="#25262B" stroke-width="1.5" />
+
+  <!-- HEADER -->
+  <text x="24" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#ECECEA" letter-spacing="1">
+    HOY EDITORIAL PALETTE • 3D TACTILE COLOR SYSTEM
+  </text>
+  <text x="360" y="24" font-family="'JetBrains Mono', monospace" font-size="10" fill="#73736F">
+    [6px Micro-Radii • Warm Editorial Light / Deep Neutral Dark]
+  </text>
+
+  <!-- ==================== SWATCH 1: BACKGROUND DARK ==================== -->
+  <g transform="translate(24, 40)" filter="url(#swatchShadow)">
+    <rect width="195" height="105" rx="8" fill="#191918" stroke="#38393F" stroke-width="1.5" />
+    <!-- Bevel Specular Top -->
+    <line x1="8" y1="1.5" x2="187" y2="1.5" stroke="#FFFFFF" stroke-opacity="0.2" stroke-linecap="round" />
+    <!-- Swatch Visual Block -->
+    <rect x="12" y="12" width="32" height="32" rx="6" fill="#191918" stroke="#4B4D56" stroke-width="1" />
+    <circle cx="28" cy="28" r="4" fill="#FF4D2D" />
+    <text x="52" y="27" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Background</text>
+    <text x="52" y="41" font-family="'JetBrains Mono', monospace" font-size="10" fill="#8E8E93">#191918 (Dark)</text>
+    <!-- Divider -->
+    <line x1="12" y1="56" x2="183" y2="56" stroke="#2E2F35" stroke-width="1" />
+    <text x="12" y="74" font-family="system-ui, sans-serif" font-size="10" fill="#D1D5DB">Deep neutral warm dark</text>
+    <text x="12" y="90" font-family="'JetBrains Mono', monospace" font-size="9" fill="#73736F">var(--background: 60 3% 9.6%)</text>
+  </g>
+
+  <!-- ==================== SWATCH 2: TEXT PRIMARY ==================== -->
+  <g transform="translate(235, 40)" filter="url(#swatchShadow)">
+    <rect width="195" height="105" rx="8" fill="#1E2024" stroke="#38393F" stroke-width="1.5" />
+    <line x1="8" y1="1.5" x2="187" y2="1.5" stroke="#FFFFFF" stroke-opacity="0.2" stroke-linecap="round" />
+    <rect x="12" y="12" width="32" height="32" rx="6" fill="#585855" stroke="#6F6F6B" stroke-width="1" />
+    <text x="52" y="27" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Text Primary</text>
+    <text x="52" y="41" font-family="'JetBrains Mono', monospace" font-size="10" fill="#8E8E93">#585855</text>
+    <line x1="12" y1="56" x2="183" y2="56" stroke="#2E2F35" stroke-width="1" />
+    <text x="12" y="74" font-family="system-ui, sans-serif" font-size="10" fill="#D1D5DB">High-emphasis body typography</text>
+    <text x="12" y="90" font-family="'JetBrains Mono', monospace" font-size="9" fill="#73736F">var(--primary: 60 2% 34%)</text>
+  </g>
+
+  <!-- ==================== SWATCH 3: TEXT SECONDARY ==================== -->
+  <g transform="translate(446, 40)" filter="url(#swatchShadow)">
+    <rect width="195" height="105" rx="8" fill="#1E2024" stroke="#38393F" stroke-width="1.5" />
+    <line x1="8" y1="1.5" x2="187" y2="1.5" stroke="#FFFFFF" stroke-opacity="0.2" stroke-linecap="round" />
+    <rect x="12" y="12" width="32" height="32" rx="6" fill="#73736F" stroke="#8E8E89" stroke-width="1" />
+    <text x="52" y="27" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Text Secondary</text>
+    <text x="52" y="41" font-family="'JetBrains Mono', monospace" font-size="10" fill="#8E8E93">#73736F</text>
+    <line x1="12" y1="56" x2="183" y2="56" stroke="#2E2F35" stroke-width="1" />
+    <text x="12" y="74" font-family="system-ui, sans-serif" font-size="10" fill="#D1D5DB">Muted timestamps &amp; labels</text>
+    <text x="12" y="90" font-family="'JetBrains Mono', monospace" font-size="9" fill="#73736F">var(--muted-foreground: 60 2% 44%)</text>
+  </g>
+
+  <!-- ==================== SWATCH 4: TEXT LIGHT / WARM ==================== -->
+  <g transform="translate(657, 40)" filter="url(#swatchShadow)">
+    <rect width="195" height="105" rx="8" fill="#1E2024" stroke="#38393F" stroke-width="1.5" />
+    <line x1="8" y1="1.5" x2="187" y2="1.5" stroke="#FFFFFF" stroke-opacity="0.2" stroke-linecap="round" />
+    <rect x="12" y="12" width="32" height="32" rx="6" fill="#ECECEA" stroke="#FFFFFF" stroke-width="1" />
+    <text x="52" y="27" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Text Light</text>
+    <text x="52" y="41" font-family="'JetBrains Mono', monospace" font-size="10" fill="#8E8E93">#ECECEA (Cream)</text>
+    <line x1="12" y1="56" x2="183" y2="56" stroke="#2E2F35" stroke-width="1" />
+    <text x="12" y="74" font-family="system-ui, sans-serif" font-size="10" fill="#D1D5DB">High-emphasis light typography</text>
+    <text x="12" y="90" font-family="'JetBrains Mono', monospace" font-size="9" fill="#73736F">var(--foreground: 60 6% 92%)</text>
+  </g>
+</svg>

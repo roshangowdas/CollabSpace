@@ -285,34 +285,22 @@ flowchart TD
 
 CollabSpace is engineered as a **distributed, low-latency collaboration engine** combining an optimistic React 18 client, Supabase PostgreSQL with strict Row Level Security (RLS), Supabase Realtime WebSockets, and a standalone Hocuspocus CRDT daemon.
 
-```
-╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-║                                        END-TO-END DATA CONDUIT LIFECYCLE                                              ║
-╠═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╣
-║  1. USER ACTION        User drags a Kanban card, types a chat message, or updates a rich-text document                ║
-║           │                                                                                                           ║
-║           ▼                                                                                                           ║
-║  2. OPTIMISTIC UI      Client UI re-renders at 0ms latency with an automatic state snapshot snapshot for rollback     ║
-║           │                                                                                                           ║
-║           ▼                                                                                                           ║
-║  3. RATE LIMIT & AUTH  Client sliding-window limiter verifies quota; Supabase client attaches bearer JWT token        ║
-║           │                                                                                                           ║
-║           ▼                                                                                                           ║
-║  4. POSTGREST GATEWAY  Supabase API Gateway receives HTTPS REST / RPC call; validates JWT signature via GoTrue       ║
-║           │                                                                                                           ║
-║           ▼                                                                                                           ║
-║  5. RLS POLICY ENGINE  PostgreSQL executes SQL Row-Level Security: verifies auth.uid() ∈ target workspace_id         ║
-║           │                                                                                                           ║
-║           ▼                                                                                                           ║
-║  6. DATABASE COMMIT    Atomic SQL transaction commits row; triggers fire activity audit log & system notifications    ║
-║           │                                                                                                           ║
-║           ▼                                                                                                           ║
-║  7. REALTIME WEBSOCKET PostgreSQL WAL triggers Change Data Capture (CDC); Supabase Realtime emits websocket event     ║
-║           │                                                                                                           ║
-║           ▼                                                                                                           ║
-║  8. PEER HYDRATION     All active workspace peers receive delta payload (< 20ms); TanStack React Query cache updates  ║
-╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-```
+<div align="center">
+  <img src="assets/collabspace-data-conduit-3d.svg" width="100%" alt="CollabSpace End-to-End Data Conduit Lifecycle" />
+</div>
+
+<br/>
+
+| Step | Pipeline Stage | Operational Protocol | Latency Target | Architectural Execution |
+| :---: | :--- | :--- | :---: | :--- |
+| **01** | **User Action** | UI Event (`dnd-kit`, React state) | `Instant` | User drags a Kanban card, dispatches a chat message, or edits a rich document |
+| **02** | **Optimistic UI** | Local State Snapshot | `0ms` | Instant UI state transition; automatic snapshot captured for failure rollback |
+| **03** | **Rate Limit & Auth** | Sliding-Window Token Bucket | `< 2ms` | Client-side rate limiter verifies request quota; injects cryptographic JWT bearer |
+| **04** | **PostgREST Gateway** | HTTPS REST / RPC Handshake | `< 35ms` | Supabase GoTrue validates JWT claims and signature before SQL dispatch |
+| **05** | **RLS Policy Engine** | PostgreSQL Row Level Security | `< 12ms` | PostgreSQL evaluates table RLS rules; verifies `auth.uid() ∈ workspace_id` |
+| **06** | **Database Commit** | Atomic ACID SQL Transaction | `< 18ms` | Transaction commits row; database triggers record activity log & notifications |
+| **07** | **Realtime WebSocket** | PostgreSQL CDC (WAL ➔ WSS) | `< 15ms` | Write-Ahead Log triggers Change Data Capture; Supabase Realtime emits event |
+| **08** | **Peer Hydration** | TanStack React Query Cache | `< 20ms` | Active peers receive delta payload; local memory cache reconciles at 60 FPS |
 
 <br/>
 
@@ -536,21 +524,17 @@ Every service in `src/services/` encapsulates distinct platform functionality wi
 
 CollabSpace is built with a **Security-First Architecture** verified across 17 audit domains:
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                      SECURITY ARCHITECTURE CHECKLIST                   │
-├────────────────────────────────────────────────────────────────────────┤
-│  ✔  Zero Service Role Leakage    │ Client bundle contains anon keys only │
-│  ✔  Strict .gitignore Exclusion  │ .env, .env.* never tracked in Git   │
-│  ✔  Row Level Security (RLS)     │ Enforced across all 16 tables       │
-│  ✔  Private Storage Buckets      │ public = false on all storage files │
-│  ✔  Server Password Hashing      │ bcrypt / argon2id with random salts │
-│  ✔  Sliding-Window Rate Limits   │ Sign-in, sign-up, admin login, reset│
-│  ✔  Input Sanitization           │ Automatic tag stripping & XSS block │
-│  ✔  HTTP Security Headers        │ nosniff, DENY, strict-origin        │
-│  ✔  Anti-Self-Promotion Checks   │ Database triggers block role spoof  │
-└────────────────────────────────────────────────────────────────────────┘
-```
+| Security Domain & Control | Defense Status | Architectural Implementation | Verified Target |
+| :--- | :---: | :--- | :--- |
+| **Zero Service Role Leakage** | `🛡️ ENFORCED` | Client bundle contains public anon key only; `service_role` strictly excluded | `src/` & client build |
+| **Strict .gitignore Exclusion** | `🔒 SECURED` | `.env`, `.env.*`, and private credentials never tracked in Git | Git working tree |
+| **Row Level Security (RLS)** | `⚡ ACTIVE` | 100% RLS coverage enforced across all 16 application PostgreSQL tables | Database engine |
+| **Private Storage Buckets** | `🔏 LOCKED` | `public = false` on `workspace-files` & `chat-attachments`; signed URLs only | Supabase Storage |
+| **Server Password Hashing** | `🔑 HASHED` | Robust bcrypt / argon2id with cryptographic salts handled by Supabase Auth | `auth.users` |
+| **Sliding-Window Rate Limits** | `⏱️ CAPPED` | Max 5 requests/min sliding window on auth, invitations, and admin routes | In-Memory Token Bucket |
+| **Input Sanitization & XSS** | `🧹 PURIFIED` | Automated script tag stripping and path traversal (`../`) elimination | Input conduits |
+| **HTTP Security Headers** | `🛡️ HARDENED` | `X-Content-Type-Options: nosniff`, `Referrer-Policy`, strict CORS | Server & HTML |
+| **Anti-Self-Promotion Checks** | `🚫 BLOCKED` | PostgreSQL database functions & triggers block unauthorized role elevation | Database functions |
 
 <details>
 <summary><b>View Database Row Level Security (RLS) Coverage Matrix</b></summary>
@@ -582,19 +566,15 @@ CollabSpace is built with a **Security-First Architecture** verified across 17 a
 
 CollabSpace is architecturally tuned to support high-concurrency workloads across thousands of concurrent users with sub-millisecond local caching, query deduplication, and zero unindexed PostgreSQL table scans.
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                   SCALABILITY & PERFORMANCE PIPELINE                   │
-├────────────────────────────────────────────────────────────────────────┤
-│  ⚡ 20 PostgreSQL Indexes        │ Composite, partial & covering scans │
-│  ⚡ TanStack Query Caching       │ Stale-while-revalidate domain cache │
-│  ⚡ Safe Cache Invalidation      │ clearPrivateCache() on user signout │
-│  ⚡ Realtime Deduplication       │ In-memory channel registry & refcnt │
-│  ⚡ Route-Based Code Splitting   │ Initial bundle reduced by 68%       │
-│  ⚡ High-Concurrency Tested      │ 50 → 1,000 VUs with p95 < 29ms      │
-│  ⚡ Security Hardened            │ Timing-safe HMAC & strict CSP/HSTS  │
-└────────────────────────────────────────────────────────────────────────┘
-```
+| Pipeline Component | Optimization Mechanism | Measured Performance Impact | Target Metric |
+| :--- | :--- | :--- | :---: |
+| **20 PostgreSQL Indexes** | Composite, partial & covering index-only scans | Zero full-table heap fetches on high-frequency paths | `Sub-15ms` |
+| **TanStack Query Caching** | Stale-while-revalidate domain caching with GC | Instant local cache hydration across repeat navigations | `0ms Local` |
+| **Safe Cache Invalidation** | Automatic `clearPrivateCache()` on user logout | Zero data leakage across account switches | `100% Safe` |
+| **Realtime Deduplication** | In-memory channel registry with refcount tracking | Prevents redundant WebSocket channel creation | `1 Conn/Room` |
+| **Route-Based Code Splitting** | Vite dynamic `lazy()` imports per major view | Initial bundle payload reduced by 68% | `< 300 kB` |
+| **High-Concurrency Tested** | k6 distributed load testing (50 → 1,000 VUs) | Sustained load with 0% socket collapse | `p95 < 29ms` |
+| **Security Hardening** | Timing-safe HMAC, strict CSP & HSTS compliance | Zero unauthorized data exposure during high load | `17/17 Pass` |
 
 <details open>
 <summary><b>1. PostgreSQL Database Indexing (20 Targeted Indexes)</b></summary>
@@ -666,15 +646,19 @@ Verified using progressive virtual user simulations in [`scripts/load-testing/`]
 CollabSpace implements the minimalist, conversion-focused **Hoy Design System** (`design-system-hoy`):
 
 <div align="center">
-
-```
-  ┌─────────────────┬─────────────────┬─────────────────┬─────────────────┐
-  │  Background     │  Text Primary   │  Text Secondary │  Text Light     │
-  │  #191918 (Dark) │  #585855        │  #73736F        │  #ECECEA        │
-  └─────────────────┴─────────────────┴─────────────────┴─────────────────┘
-```
-
+  <img src="assets/collabspace-palette-swatches-3d.svg" width="100%" alt="CollabSpace Hoy Editorial Palette Swatches" />
 </div>
+
+<br/>
+
+| Swatch | Token Name | Hex Code | HSL CSS Variable | Tactile OS Role |
+| :---: | :--- | :---: | :--- | :--- |
+| `⬛` | **Background (Dark)** | `#191918` | `60 3% 9.6%` | Deep neutral warm dark canvas surface |
+| `🟫` | **Text Primary** | `#585855` | `60 2% 34%` | High-contrast body typography & active icons |
+| `🔘` | **Text Secondary** | `#73736F` | `60 2% 44%` | Muted labels, timestamps & placeholders |
+| `⬜` | **Text Light / Warm** | `#ECECEA` | `60 6% 92%` | High-emphasis light text on dark surfaces |
+| `🟧` | **Brand Accent** | `#FF4D2D` | `11 100% 59%` | Tactile hardware vermilion & active highlights |
+| `🟦` | **Active Pill Switch** | `#26D0CE` | `179 69% 48%` | Glossy analog cyan/teal toggle thumb & live sync |
 
 - **Micro-Radius Scale**: `sm: 1px` • `md: 5px` • `lg: 6px` • `full: 99px` (No oversized generic cards).
 - **Typography Font Stack**: `system-ui, ui-rounded, 'Times New Roman', sans-serif`.

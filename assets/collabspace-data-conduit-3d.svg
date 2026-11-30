@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="100%" height="100%">
+  <defs>
+    <!-- Background Grid -->
+    <pattern id="conduitGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#222329" stroke-width="0.8" stroke-opacity="0.4" />
+      <circle cx="24" cy="24" r="1" fill="#FF4D2D" fill-opacity="0.25" />
+    </pattern>
+
+    <!-- Card Backgrounds -->
+    <linearGradient id="stepGrad1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#24262E" />
+      <stop offset="100%" stop-color="#141519" />
+    </linearGradient>
+    <linearGradient id="stepGradOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2E1710" />
+      <stop offset="100%" stop-color="#180C08" />
+    </linearGradient>
+    <linearGradient id="stepGradCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E2328" />
+      <stop offset="100%" stop-color="#081417" />
+    </linearGradient>
+    <linearGradient id="stepGradGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E2619" />
+      <stop offset="100%" stop-color="#07170E" />
+    </linearGradient>
+
+    <!-- Drop Shadows -->
+    <filter id="conduitShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+
+    <filter id="glowOrange" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#FF4D2D" flood-opacity="0.5" />
+    </filter>
+
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#26D0CE" flood-opacity="0.5" />
+    </filter>
+
+    <!-- Arrow Marker -->
+    <marker id="arrowRight" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 1 1 L 7 4 L 1 7 Z" fill="#FF4D2D" />
+    </marker>
+    <marker id="arrowDown" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto">
+      <path d="M 1 1 L 7 1 L 4 7 Z" fill="#26D0CE" />
+    </marker>
+  </defs>
+
+  <!-- Outer Chassis -->
+  <rect x="2" y="2" width="996" height="436" rx="16" fill="#101114" stroke="#25262B" stroke-width="1.5" />
+  <rect x="8" y="8" width="984" height="424" rx="12" fill="url(#conduitGrid)" />
+
+  <!-- HEADER -->
+  <g transform="translate(30, 24)">
+    <circle cx="6" cy="6" r="4" fill="#FF4D2D" />
+    <circle cx="6" cy="6" r="8" fill="#FF4D2D" fill-opacity="0.2" />
+    <text x="22" y="10" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ECECEA" letter-spacing="1">
+      END-TO-END DATA CONDUIT LIFECYCLE • DISTRIBUTED PIPELINE
+    </text>
+    <text x="440" y="10" font-family="'JetBrains Mono', monospace" font-size="10" fill="#73736F">
+      [Client Mutation ➔ PostgreSQL WAL ➔ Sub-20ms Peer Broadcast]
+    </text>
+  </g>
+
+  <!-- ==================== ROW 1: STEPS 1 TO 4 ==================== -->
+
+  <!-- STEP 1: USER ACTION -->
+  <g transform="translate(30, 52)" filter="url(#conduitShadow)">
+    <rect width="210" height="150" rx="10" fill="url(#stepGrad1)" stroke="#393A40" stroke-width="1.5" />
+    <rect x="12" y="12" width="60" height="18" rx="4" fill="#24252B" stroke="#4B4D56" stroke-width="1" />
+    <text x="42" y="24" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#ECECEA">STEP 01</text>
+    <text x="12" y="52" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ECECEA">User Action</text>
+    <text x="12" y="72" font-family="system-ui, sans-serif" font-size="10" fill="#8E8E93">Drags task, sends chat,</text>
+    <text x="12" y="86" font-family="system-ui, sans-serif" font-size="10" fill="#8E8E93">or updates rich doc.</text>
+    <rect x="12" y="112" width="186" height="24" rx="4" fill="#1A1B20" />
+    <text x="20" y="128" font-family="'JetBrains Mono', monospace" font-size="9" fill="#FF8566">Trigger: UI Event</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="244" y1="127" x2="268" y2="127" stroke="#FF4D2D" stroke-width="2" marker-end="url(#arrowRight)" />
+
+  <!-- STEP 2: OPTIMISTIC UI -->
+  <g transform="translate(275, 52)" filter="url(#conduitShadow)">
+    <rect width="210" height="150" rx="10" fill="url(#stepGradOrange)" stroke="#E8360D" stroke-width="1.5" filter="url(#glowOrange)" />
+    <rect x="12" y="12" width="60" height="18" rx="4" fill="#381810" stroke="#FF4D2D" stroke-width="1" />
+    <text x="42" y="24" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#FFA38F">STEP 02</text>
+    <text x="12" y="52" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Optimistic UI</text>
+    <text x="12" y="72" font-family="system-ui, sans-serif" font-size="10" fill="#FFB5A3">Instant UI re-render;</text>
+    <text x="12" y="86" font-family="system-ui, sans-serif" font-size="10" fill="#FFB5A3">snapshots state for rollback.</text>
+    <rect x="12" y="112" width="186" height="24" rx="4" fill="#20100B" />
+    <text x="20" y="128" font-family="'JetBrains Mono', monospace" font-size="9" fill="#22C55E">⚡ Latency: 0ms</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="489" y1="127" x2="513" y2="127" stroke="#FF4D2D" stroke-width="2" marker-end="url(#arrowRight)" />
+
+  <!-- STEP 3: RATE LIMIT & AUTH -->
+  <g transform="translate(520, 52)" filter="url(#conduitShadow)">
+    <rect width="210" height="150" rx="10" fill="url(#stepGrad1)" stroke="#393A40" stroke-width="1.5" />
+    <rect x="12" y="12" width="60" height="18" rx="4" fill="#24252B" stroke="#4B4D56" stroke-width="1" />
+    <text x="42" y="24" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#ECECEA">STEP 03</text>
+    <text x="12" y="52" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ECECEA">Rate Limit &amp; Auth</text>
+    <text x="12" y="72" font-family="system-ui, sans-serif" font-size="10" fill="#8E8E93">Sliding-window limiter checks</text>
+    <text x="12" y="86" font-family="system-ui, sans-serif" font-size="10" fill="#8E8E93">quota; injects bearer JWT.</text>
+    <rect x="12" y="112" width="186" height="24" rx="4" fill="#1A1B20" />
+    <text x="20" y="128" font-family="'JetBrains Mono', monospace" font-size="9" fill="#7BE5E3">Token Bucket Check</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="734" y1="127" x2="758" y2="127" stroke="#FF4D2D" stroke-width="2" marker-end="url(#arrowRight)" />
+
+  <!-- STEP 4: POSTGREST GATEWAY -->
+  <g transform="translate(765, 52)" filter="url(#conduitShadow)">
+    <rect width="205" height="150" rx="10" fill="url(#stepGrad1)" stroke="#393A40" stroke-width="1.5" />
+    <rect x="12" y="12" width="60" height="18" rx="4" fill="#24252B" stroke="#4B4D56" stroke-width="1" />
+    <text x="42" y="24" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#ECECEA">STEP 04</text>
+    <text x="12" y="52" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ECECEA">PostgREST Gateway</text>
+    <text x="12" y="72" font-family="system-ui, sans-serif" font-size="10" fill="#8E8E93">Supabase API receives call;</text>
+    <text x="12" y="86" font-family="system-ui, sans-serif" font-size="10" fill="#8E8E93">validates JWT via GoTrue.</text>
+    <rect x="12" y="112" width="181" height="24" rx="4" fill="#1A1B20" />
+    <text x="20" y="128" font-family="'JetBrains Mono', monospace" font-size="9" fill="#FDE047">HTTPS / REST Validated</text>
+  </g>
+
+  <!-- Arrow 4 Down to 5 -->
+  <path d="M 867 205 L 867 235 L 867 245" fill="none" stroke="#26D0CE" stroke-width="2" marker-end="url(#arrowDown)" />
+
+  <!-- ==================== ROW 2: STEPS 5 TO 8 (RIGHT TO LEFT) ==================== -->
+
+  <!-- STEP 5: RLS POLICY ENGINE -->
+  <g transform="translate(765, 255)" filter="url(#conduitShadow)">
+    <rect width="205" height="150" rx="10" fill="url(#stepGradCyan)" stroke="#1A9FB2" stroke-width="1.5" filter="url(#glowCyan)" />
+    <rect x="12" y="12" width="60" height="18" rx="4" fill="#0C252B" stroke="#26D0CE" stroke-width="1" />
+    <text x="42" y="24" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#7BE5E3">STEP 05</text>
+    <text x="12" y="52" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">RLS Policy Engine</text>
+    <text x="12" y="72" font-family="system-ui, sans-serif" font-size="10" fill="#A5EFF0">PostgreSQL enforces RLS:</text>
+    <text x="12" y="86" font-family="system-ui, sans-serif" font-size="10" fill="#A5EFF0">verifies auth.uid() ∈ workspace.</text>
+    <rect x="12" y="112" width="181" height="24" rx="4" fill="#07191C" />
+    <text x="20" y="128" font-family="'JetBrains Mono', monospace" font-size="9" fill="#26D0CE">100% Policy Isolation</text>
+  </g>
+
+  <!-- Arrow 5 <- 6 -->
+  <line x1="760" y1="330" x2="736" y2="330" stroke="#26D0CE" stroke-width="2" marker-end="url(#arrowRight)" transform="rotate(180 748 330)" />
+
+  <!-- STEP 6: DATABASE COMMIT -->
+  <g transform="translate(520, 255)" filter="url(#conduitShadow)">
+    <rect width="210" height="150" rx="10" fill="url(#stepGrad1)" stroke="#393A40" stroke-width="1.5" />
+    <rect x="12" y="12" width="60" height="18" rx="4" fill="#24252B" stroke="#4B4D56" stroke-width="1" />
+    <text x="42" y="24" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#ECECEA">STEP 06</text>
+    <text x="12" y="52" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ECECEA">Database Commit</text>
+    <text x="12" y="72" font-family="system-ui, sans-serif" font-size="10" fill="#8E8E93">Atomic SQL commit; fires</text>
+    <text x="12" y="86" font-family="system-ui, sans-serif" font-size="10" fill="#8E8E93">activity audit &amp; notify triggers.</text>
+    <rect x="12" y="112" width="186" height="24" rx="4" fill="#1A1B20" />
+    <text x="20" y="128" font-family="'JetBrains Mono', monospace" font-size="9" fill="#A7F3D0">PostgreSQL ACID Transaction</text>
+  </g>
+
+  <!-- Arrow 6 <- 7 -->
+  <line x1="515" y1="330" x2="491" y2="330" stroke="#26D0CE" stroke-width="2" marker-end="url(#arrowRight)" transform="rotate(180 503 330)" />
+
+  <!-- STEP 7: REALTIME WEBSOCKET -->
+  <g transform="translate(275, 255)" filter="url(#conduitShadow)">
+    <rect width="210" height="150" rx="10" fill="url(#stepGradCyan)" stroke="#1A9FB2" stroke-width="1.5" filter="url(#glowCyan)" />
+    <rect x="12" y="12" width="60" height="18" rx="4" fill="#0C252B" stroke="#26D0CE" stroke-width="1" />
+    <text x="42" y="24" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#7BE5E3">STEP 07</text>
+    <text x="12" y="52" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Realtime WebSocket</text>
+    <text x="12" y="72" font-family="system-ui, sans-serif" font-size="10" fill="#A5EFF0">Postgres WAL Change Data</text>
+    <text x="12" y="86" font-family="system-ui, sans-serif" font-size="10" fill="#A5EFF0">Capture emits WSS event.</text>
+    <rect x="12" y="112" width="186" height="24" rx="4" fill="#07191C" />
+    <text x="20" y="128" font-family="'JetBrains Mono', monospace" font-size="9" fill="#26D0CE">WAL ➔ WebSockets</text>
+  </g>
+
+  <!-- Arrow 7 <- 8 -->
+  <line x1="270" y1="330" x2="246" y2="330" stroke="#10B981" stroke-width="2" marker-end="url(#arrowRight)" transform="rotate(180 258 330)" />
+
+  <!-- STEP 8: PEER HYDRATION -->
+  <g transform="translate(30, 255)" filter="url(#conduitShadow)">
+    <rect width="210" height="150" rx="10" fill="url(#stepGradGreen)" stroke="#10B981" stroke-width="1.5" />
+    <rect x="12" y="12" width="60" height="18" rx="4" fill="#0B2618" stroke="#10B981" stroke-width="1" />
+    <text x="42" y="24" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#A7F3D0">STEP 08</text>
+    <text x="12" y="52" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Peer Hydration</text>
+    <text x="12" y="72" font-family="system-ui, sans-serif" font-size="10" fill="#D1FAE5">All active workspace peers</text>
+    <text x="12" y="86" font-family="system-ui, sans-serif" font-size="10" fill="#D1FAE5">receive delta; cache updates.</text>
+    <rect x="12" y="112" width="186" height="24" rx="4" fill="#07170E" />
+    <text x="20" y="128" font-family="'JetBrains Mono', monospace" font-size="9" fill="#10B981">⚡ Peer Sync: &lt; 20ms</text>
+  </g>
+</svg>
