@@ -29,17 +29,23 @@ const rateLimitBuckets = new Map()
  * Default preset rate limits for sensitive actions
  */
 export const RATE_LIMIT_PRESETS = {
-  // Sign in attempts: max 5 requests per 60 seconds per email/IP
-  AUTH_SIGNIN: { maxRequests: 5, windowMs: 60 * 1000, label: 'Sign-in attempt' },
+  // Sign in attempts: max 5 failed attempts per 15 minutes per email/IP
+  AUTH_SIGNIN: { maxRequests: 5, windowMs: 15 * 60 * 1000, label: 'Sign-in attempt' },
 
-  // Sign up attempts: max 5 registrations per 60 seconds
-  AUTH_SIGNUP: { maxRequests: 5, windowMs: 60 * 1000, label: 'Sign-up attempt' },
+  // Sign up attempts: max 5 registrations per 15 minutes
+  AUTH_SIGNUP: { maxRequests: 5, windowMs: 15 * 60 * 1000, label: 'Sign-up attempt' },
 
-  // Admin login attempts: max 5 attempts per 60 seconds
-  ADMIN_LOGIN: { maxRequests: 5, windowMs: 60 * 1000, label: 'Admin login attempt' },
+  // Admin login attempts: max 5 attempts per 15 minutes
+  ADMIN_LOGIN: { maxRequests: 5, windowMs: 15 * 60 * 1000, label: 'Admin login attempt' },
 
-  // Password reset / recovery: max 3 requests per 60 seconds
-  AUTH_PASSWORD_RESET: { maxRequests: 3, windowMs: 60 * 1000, label: 'Password reset' },
+  // Password reset / recovery: max 3 requests per 15 minutes
+  AUTH_PASSWORD_RESET: { maxRequests: 3, windowMs: 15 * 60 * 1000, label: 'Password reset' },
+
+  // OTP verification: max 5 attempts per 15 minutes
+  OTP_VERIFY: { maxRequests: 5, windowMs: 15 * 60 * 1000, label: 'OTP verification' },
+
+  // OTP resend / verification resend: max 3 requests per 15 minutes
+  OTP_RESEND: { maxRequests: 3, windowMs: 15 * 60 * 1000, label: 'OTP resend' },
 
   // Invitations dispatch: max 10 invitations per 60 seconds
   WORKSPACE_INVITATION: { maxRequests: 10, windowMs: 60 * 1000, label: 'Workspace invitation' },

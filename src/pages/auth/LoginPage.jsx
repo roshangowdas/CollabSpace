@@ -17,6 +17,7 @@ import { toast } from 'sonner'
 import { loginSchema } from '@/utils/validators'
 import { useAuth } from '@/hooks/useAuth'
 import { resendVerificationEmail } from '@/services/auth'
+import { AuthCooldownBanner, TurnstileCaptchaWidget } from '@/components/auth'
 import { Button, Input, Label, Checkbox, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui'
 
 export function LoginPage() {
@@ -25,6 +26,9 @@ export function LoginPage() {
   const { login, loginAsDemo, isConfigured } = useAuth()
   const [isLoading, setIsLoading] = useState(false)
   const [authError, setAuthError] = useState(null)
+  const [cooldownSeconds, setCooldownSeconds] = useState(0)
+  const [captchaRequired, setCaptchaRequired] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState('')
   const [isSuccess, setIsSuccess] = useState(false)
   const [isResending, setIsResending] = useState(false)
 
@@ -65,12 +69,21 @@ export function LoginPage() {
         return
       }
 
-      await login(values.email, values.password)
+      await login(values.email, values.password, captchaToken || undefined)
       setIsSuccess(true)
+      setCooldownSeconds(0)
+      setCaptchaRequired(false)
       toast.success('Signed in successfully!')
       setTimeout(() => navigate(from, { replace: true }), 600)
     } catch (err) {
       setAuthError(err.message || 'Invalid email or password.')
+      if (err.retryAfterSeconds > 0) {
+        setCooldownSeconds(err.retryAfterSeconds)
+      }
+      if (err.captchaRequired) {
+        setCaptchaRequired(true)
+        setCaptchaToken('')
+      }
       toast.error('Sign in failed', {
         description: err.message,
       })
@@ -145,36 +158,33 @@ export function LoginPage() {
         <Card className="border-border/80 shadow-elevated bg-card">
           <form onSubmit={handleSubmit(onSubmit)} noValidate>
             <CardContent className="p-6 sm:p-8 space-y-4">
-              {/* Form level error alert */}
-              {authError && (
-                <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-destructive/10 border border-destructive/20 text-xs text-destructive animate-in fade-in-50">
-                  <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-                  <div className="space-y-2 flex-1">
-                    <div>
-                      <span className="font-semibold">Authentication Error</span>
-                      <p className="leading-relaxed mt-0.5">{authError}</p>
-                    </div>
-
-                    {isEmailVerificationError && (
-                      <div className="pt-2 border-t border-destructive/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-                        <span className="text-[11px] text-muted-foreground">
-                          Check your Spam folder or request a new confirmation link:
-                        </span>
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="xs"
-                          isLoading={isResending}
-                          onClick={handleResendVerification}
-                          className="shrink-0 text-foreground border-destructive/30 hover:bg-destructive/10"
-                        >
-                          Resend Verification Email
-                        </Button>
-                      </div>
-                    )}
+              {/* Form level error alert & server cooldown countdown */}
+              <AuthCooldownBanner
+                error={authError}
+                retryAfterSeconds={cooldownSeconds}
+                onCooldownEnd={() => {
+                  setCooldownSeconds(0)
+                  setAuthError(null)
+                }}
+              >
+                {isEmailVerificationError && (
+                  <div className="pt-2 border-t border-destructive/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                    <span className="text-[11px] text-muted-foreground">
+                      Check your Spam folder or request a new confirmation link:
+                    </span>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="xs"
+                      isLoading={isResending}
+                      onClick={handleResendVerification}
+                      className="shrink-0 text-foreground border-destructive/30 hover:bg-destructive/10"
+                    >
+                      Resend Verification Email
+                    </Button>
                   </div>
-                </div>
-              )}
+                )}
+              </AuthCooldownBanner>
 
               {/* Success alert */}
               {isSuccess && (
@@ -245,6 +255,13 @@ export function LoginPage() {
                 />
               </div>
 
+              {/* Conditional CAPTCHA (only shown on suspicious repeated failures) */}
+              <TurnstileCaptchaWidget
+                visible={captchaRequired}
+                onVerify={(token) => setCaptchaToken(token)}
+                onExpire={() => setCaptchaToken('')}
+              />
+
               {/* Submit Button */}
               <Button
                 type="submit"
@@ -252,7 +269,7 @@ export function LoginPage() {
                 className="w-full mt-2"
                 size="default"
                 isLoading={isLoading}
-                disabled={isSuccess}
+                disabled={isSuccess || cooldownSeconds > 0}
                 rightIcon={ArrowRight}
               >
                 {isLoading ? 'Signing In...' : 'Sign In'}

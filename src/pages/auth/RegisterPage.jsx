@@ -17,6 +17,7 @@ import {
 import { toast } from 'sonner'
 import { registerSchema } from '@/utils/validators'
 import { useAuth } from '@/hooks/useAuth'
+import { AuthCooldownBanner, TurnstileCaptchaWidget } from '@/components/auth'
 import {
   Button,
   Input,
@@ -33,6 +34,9 @@ export function RegisterPage() {
   const { register: authRegister, isConfigured, loginAsDemo } = useAuth()
   const [isLoading, setIsLoading] = useState(false)
   const [formError, setFormError] = useState(null)
+  const [cooldownSeconds, setCooldownSeconds] = useState(0)
+  const [captchaRequired, setCaptchaRequired] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState('')
   const [isSuccess, setIsSuccess] = useState(false)
 
   const {
@@ -72,8 +76,10 @@ export function RegisterPage() {
         return
       }
 
-      await authRegister(values.email, values.password, values.fullName)
+      await authRegister(values.email, values.password, values.fullName, captchaToken || undefined)
       setIsSuccess(true)
+      setCooldownSeconds(0)
+      setCaptchaRequired(false)
       toast.success('Account created successfully!', {
         description: 'Please check your email inbox to confirm your account or sign in.',
       })
@@ -82,7 +88,14 @@ export function RegisterPage() {
         navigate('/login')
       }, 1500)
     } catch (err) {
-      setFormError(err.message || 'Failed to create account. Please check your information.')
+      setFormError(err.message || 'Unable to process your request. Please try again.')
+      if (err.retryAfterSeconds > 0) {
+        setCooldownSeconds(err.retryAfterSeconds)
+      }
+      if (err.captchaRequired) {
+        setCaptchaRequired(true)
+        setCaptchaToken('')
+      }
       toast.error('Registration failed', {
         description: err.message,
       })
@@ -145,16 +158,15 @@ export function RegisterPage() {
           ) : (
             <form onSubmit={handleSubmit(onSubmit)} noValidate>
               <CardContent className="p-6 sm:p-8 space-y-4">
-                {/* Form level error alert */}
-                {formError && (
-                  <div className="flex items-start gap-2.5 p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-xs text-destructive animate-in fade-in-50">
-                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-                    <div className="space-y-0.5">
-                      <span className="font-semibold">Registration Issue</span>
-                      <p className="leading-relaxed">{formError}</p>
-                    </div>
-                  </div>
-                )}
+                {/* Form level error alert & server cooldown countdown */}
+                <AuthCooldownBanner
+                  error={formError}
+                  retryAfterSeconds={cooldownSeconds}
+                  onCooldownEnd={() => {
+                    setCooldownSeconds(0)
+                    setFormError(null)
+                  }}
+                />
 
                 {!isConfigured && (
                   <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs text-amber-800 dark:text-amber-300">
@@ -262,6 +274,13 @@ export function RegisterPage() {
                   )}
                 </div>
 
+                {/* Conditional CAPTCHA */}
+                <TurnstileCaptchaWidget
+                  visible={captchaRequired}
+                  onVerify={(token) => setCaptchaToken(token)}
+                  onExpire={() => setCaptchaToken('')}
+                />
+
                 {/* Submit Button */}
                 <Button
                   type="submit"
@@ -269,6 +288,7 @@ export function RegisterPage() {
                   className="w-full mt-2"
                   size="default"
                   isLoading={isLoading}
+                  disabled={cooldownSeconds > 0}
                   rightIcon={ArrowRight}
                 >
                   {isLoading ? 'Creating Account...' : 'Create Account'}

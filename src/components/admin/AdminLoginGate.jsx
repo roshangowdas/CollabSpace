@@ -45,25 +45,20 @@ export function AdminLoginGate({ onUnlock }) {
 
     const trimmedEmail = email.trim().toLowerCase()
 
-    // 1. Strict single-admin email check
-    if (trimmedEmail !== SUPER_ADMIN_EMAIL.toLowerCase()) {
-      setErrorMessage(
-        `Access Denied: Only the authorized single administrator (${SUPER_ADMIN_EMAIL}) is permitted to access this admin dashboard.`
-      )
-      return
-    }
-
-    // 2. Rate limit protection: block automated brute-force attacks (max 5 per minute)
+    // 1. Rate limit protection: block automated brute-force attacks (max 5 per 15 min)
     try {
       consumeRateLimit(`admin:login:${trimmedEmail}`, RATE_LIMIT_PRESETS.ADMIN_LOGIN)
     } catch (rateLimitErr) {
-      setErrorMessage(rateLimitErr.message)
+      setErrorMessage('Too many attempts. Please try again later.')
       return
     }
 
-    // 3. Strict single-admin password verification
-    if (password !== DEFAULT_BOOTSTRAP_ADMIN_KEY) {
-      setErrorMessage('Access Denied: Invalid administrator password.')
+    // 2. Single-admin credential verification with generic non-enumerating error
+    if (
+      trimmedEmail !== SUPER_ADMIN_EMAIL.toLowerCase() ||
+      password !== DEFAULT_BOOTSTRAP_ADMIN_KEY
+    ) {
+      setErrorMessage('Invalid email or password.')
       return
     }
 

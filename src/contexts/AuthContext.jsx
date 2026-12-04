@@ -164,7 +164,7 @@ export function AuthProvider({ children }) {
   /**
    * 1. Register with email, password, and full name
    */
-  const register = async (email, password, fullName) => {
+  const register = async (email, password, fullName, captchaToken) => {
     if (!isSupabaseConfigured) {
       loginAsDemo('Owner')
       return {
@@ -181,7 +181,7 @@ export function AuthProvider({ children }) {
       // Ignore
     }
 
-    const result = await signUp({ email, password, fullName })
+    const result = await signUp({ email, password, fullName, captchaToken })
     setIsDemoUser(false)
 
     if (result.session?.user) {
@@ -196,7 +196,7 @@ export function AuthProvider({ children }) {
   /**
    * 2. Sign in with email and password
    */
-  const login = async (email, password) => {
+  const login = async (email, password, captchaToken) => {
     if (!isSupabaseConfigured) {
       loginAsDemo('Owner')
       return { user: { id: 'demo-user', email }, session: { access_token: 'demo-token' } }
@@ -209,7 +209,7 @@ export function AuthProvider({ children }) {
       // Ignore
     }
 
-    const data = await signInWithPassword({ email, password })
+    const data = await signInWithPassword({ email, password, captchaToken })
     setIsDemoUser(false)
     setSession(data.session)
     setUser(data.user)
@@ -248,11 +248,11 @@ export function AuthProvider({ children }) {
   /**
    * 4. Forgot password recovery email
    */
-  const resetPassword = async (email) => {
+  const resetPassword = async (email, captchaToken) => {
     if (!isSupabaseConfigured) {
       return { success: true }
     }
-    return await resetPasswordForEmail(email)
+    return await resetPasswordForEmail(email, captchaToken)
   }
 
   /**

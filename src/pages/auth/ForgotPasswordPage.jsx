@@ -15,6 +15,7 @@ import {
 import { toast } from 'sonner'
 import { forgotPasswordSchema } from '@/utils/validators'
 import { useAuth } from '@/hooks/useAuth'
+import { AuthCooldownBanner, TurnstileCaptchaWidget } from '@/components/auth'
 import {
   Button,
   Input,
@@ -30,6 +31,9 @@ export function ForgotPasswordPage() {
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [submittedEmail, setSubmittedEmail] = useState('')
   const [formError, setFormError] = useState(null)
+  const [cooldownSeconds, setCooldownSeconds] = useState(0)
+  const [captchaRequired, setCaptchaRequired] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState('')
 
   const {
     register,
@@ -48,15 +52,24 @@ export function ForgotPasswordPage() {
     setFormError(null)
 
     try {
-      await resetPassword(values.email)
+      await resetPassword(values.email, captchaToken || undefined)
 
       setSubmittedEmail(values.email)
       setIsSubmitted(true)
-      toast.success('Password reset link sent!', {
-        description: `Instructions have been dispatched to ${values.email}.`,
+      setCooldownSeconds(0)
+      setCaptchaRequired(false)
+      toast.success('Request processed', {
+        description: 'If an account exists for this email, recovery instructions have been sent.',
       })
     } catch (err) {
-      setFormError(err.message || 'Failed to dispatch reset instructions.')
+      setFormError(err.message || 'Unable to process your request. Please try again.')
+      if (err.retryAfterSeconds > 0) {
+        setCooldownSeconds(err.retryAfterSeconds)
+      }
+      if (err.captchaRequired) {
+        setCaptchaRequired(true)
+        setCaptchaToken('')
+      }
       toast.error('Reset request failed', {
         description: err.message,
       })
@@ -105,8 +118,8 @@ export function ForgotPasswordPage() {
                 Reset Instructions Sent
               </h2>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                We sent a password recovery link to{' '}
-                <strong className="text-foreground">{submittedEmail}</strong>. Please check your inbox and spam folder.
+                If an account exists for{' '}
+                <strong className="text-foreground">{submittedEmail}</strong>, a password recovery link has been sent. Please check your inbox and spam folder.
               </p>
 
               <div className="pt-3 space-y-2">
@@ -128,15 +141,14 @@ export function ForgotPasswordPage() {
           ) : (
             <form onSubmit={handleSubmit(onSubmit)} noValidate>
               <CardContent className="p-6 sm:p-8 space-y-4">
-                {formError && (
-                  <div className="flex items-start gap-2.5 p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-xs text-destructive animate-in fade-in-50">
-                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-                    <div className="space-y-0.5">
-                      <span className="font-semibold">Unable to Process</span>
-                      <p className="leading-relaxed">{formError}</p>
-                    </div>
-                  </div>
-                )}
+                <AuthCooldownBanner
+                  error={formError}
+                  retryAfterSeconds={cooldownSeconds}
+                  onCooldownEnd={() => {
+                    setCooldownSeconds(0)
+                    setFormError(null)
+                  }}
+                />
 
                 <div className="space-y-1.5">
                   <Label htmlFor="forgot-email">Account Work Email</Label>
@@ -155,12 +167,19 @@ export function ForgotPasswordPage() {
                   </p>
                 </div>
 
+                <TurnstileCaptchaWidget
+                  visible={captchaRequired}
+                  onVerify={(token) => setCaptchaToken(token)}
+                  onExpire={() => setCaptchaToken('')}
+                />
+
                 <Button
                   type="submit"
                   variant="brand"
                   className="w-full mt-2"
                   size="default"
                   isLoading={isLoading}
+                  disabled={cooldownSeconds > 0}
                   rightIcon={ArrowRight}
                 >
                   {isLoading ? 'Sending Link...' : 'Send Recovery Link'}
