@@ -1,8 +1,16 @@
 import React from 'react'
 import { LegalLayout } from './LegalLayout'
 import { FileText, ShieldAlert, CheckCircle, Scale, Building } from 'lucide-react'
+import { useSEO } from '@/hooks'
 
 export function TermsPage() {
+  useSEO({
+    title: 'Terms of Service — CollabSpace',
+    description:
+      'Read the Terms of Service and Conditions governing your access to and usage of the CollabSpace SaaS collaboration platform.',
+    canonicalPath: '/terms',
+  })
+
   return (
     <LegalLayout
       title="Terms of Service & Conditions"

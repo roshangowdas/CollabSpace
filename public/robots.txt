@@ -1,0 +1,68 @@
+# CollabSpace Robots.txt — Search Engine Crawl Directives
+# Allow search engines to index public marketing & legal pages
+# Block authenticated workspace shells, API/auth gates, and admin routes
+
+User-agent: Googlebot
+Allow: /
+Allow: /privacy
+Allow: /terms
+Allow: /cookies
+Allow: /refund
+Disallow: /dashboard
+Disallow: /projects
+Disallow: /tasks
+Disallow: /my-tasks
+Disallow: /chat
+Disallow: /documents
+Disallow: /whiteboards
+Disallow: /files
+Disallow: /notifications
+Disallow: /analytics
+Disallow: /settings
+Disallow: /profile
+Disallow: /onboarding
+Disallow: /admin
+Disallow: /invite/
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+
+User-agent: Bingbot
+Allow: /
+Allow: /privacy
+Allow: /terms
+Allow: /cookies
+Allow: /refund
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /invite/
+
+User-agent: *
+Allow: /
+Allow: /privacy
+Allow: /terms
+Allow: /cookies
+Allow: /refund
+Disallow: /dashboard
+Disallow: /projects
+Disallow: /tasks
+Disallow: /my-tasks
+Disallow: /chat
+Disallow: /documents
+Disallow: /whiteboards
+Disallow: /files
+Disallow: /notifications
+Disallow: /analytics
+Disallow: /settings
+Disallow: /profile
+Disallow: /onboarding
+Disallow: /admin
+Disallow: /invite/
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+
+# XML Sitemap Reference (Update domain when deploying to a custom host)
+Sitemap: https://collabspace.dev/sitemap.xml

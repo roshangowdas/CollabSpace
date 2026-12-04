@@ -8,13 +8,19 @@
     <!-- Primary SEO Meta Tags -->
     <title>CollabSpace — The Real-Time Team Operating System</title>
     <meta name="title" content="CollabSpace — The Real-Time Team Operating System" />
+    <meta name="application-name" content="CollabSpace" />
     <meta
       name="description"
       content="A high-velocity, real-time team collaboration SaaS platform. Sprint Kanban, CRDT Collaborative Docs, Infinite Canvas Whiteboards, Real-Time Chat, and 100% PostgreSQL RLS Security."
     />
-    <meta name="keywords" content="team collaboration, kanban board, sprint tracker, real-time crdt, tiptap, yjs, supabase, infinite whiteboard, team chat, tactile os, hoy design" />
+    <meta name="keywords" content="team collaboration, kanban board, sprint tracker, real-time crdt, tiptap, yjs, supabase, infinite whiteboard, team chat, tactile os, hoy design, project management saas" />
     <meta name="author" content="CollabSpace Engineering" />
     <meta name="theme-color" content="#191918" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <link rel="canonical" href="https://collabspace.dev/" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
 
     <!-- Security Headers -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -51,6 +57,113 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured Data (JSON-LD Schema.org) for Google Rich Results -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://collabspace.dev/#organization",
+            "name": "CollabSpace",
+            "url": "https://collabspace.dev/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://collabspace.dev/favicon.svg"
+            },
+            "sameAs": [
+              "https://github.com/roshangowdas/CollabSpace"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://collabspace.dev/#website",
+            "url": "https://collabspace.dev/",
+            "name": "CollabSpace — The Real-Time Team Operating System",
+            "description": "A high-velocity, real-time team collaboration SaaS platform featuring Sprint Kanban, CRDT Collaborative Docs, Infinite Canvas Whiteboards, and Real-Time Chat.",
+            "publisher": {
+              "@id": "https://collabspace.dev/#organization"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "CollabSpace",
+            "operatingSystem": "Web",
+            "applicationCategory": "BusinessApplication",
+            "url": "https://collabspace.dev/",
+            "image": "https://collabspace.dev/og-image.svg",
+            "description": "CollabSpace consolidates tactile sprint Kanban boards, real-time team channels, mathematical CRDT collaborative documents, infinite whiteboards, and 100% PostgreSQL Row Level Security into one high-velocity console.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Drag-and-drop Sprint Kanban Boards with monotonic fractional ordering",
+              "Real-Time Project Chat and Threaded Messaging",
+              "Conflict-Free CRDT Collaborative Document Editor (Tiptap + Yjs)",
+              "Infinite Zoom-and-Pan Collaborative Whiteboard Canvas",
+              "Team Velocity & Analytics Dashboard",
+              "100% PostgreSQL Row Level Security (RLS) & Private Storage"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is CollabSpace?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CollabSpace is a unified team collaboration SaaS platform that integrates sprint Kanban tracking, real-time channels and direct messaging, live collaborative documentation, and enterprise role permissions into one high-velocity shared workspace."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does real-time synchronization work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CollabSpace utilizes Supabase Realtime WebSocket channels to broadcast state changes across all connected clients in under 50 milliseconds. When a teammate moves a card, sends a message, or edits a document, your UI updates instantaneously."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is data isolated between different workspaces?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Security is enforced at the database layer using PostgreSQL Row Level Security (RLS) policies. Every application table validates workspace membership before returning any row, guaranteeing complete multi-tenant privacy."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I invite external guests or contractors?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Workspace administrators can assign the Viewer or Guest role to collaborators, giving them access strictly to assigned channels and project boards without granting administrative rights."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I export our team’s project data?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Absolutely. CollabSpace supports full data ownership. You can export issues, boards, channel archives, and documentation in standard JSON and Markdown formats at any time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is there a free tier for developers and small teams?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes! The Starter Plan is free forever for teams up to 5 members, including unlimited public channels, 3 active sprint boards, and full real-time WebSocket sync capabilities."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="min-h-screen bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary">
     <div id="root"></div>

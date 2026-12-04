@@ -1,8 +1,16 @@
 import React from 'react'
 import { LegalLayout } from './LegalLayout'
 import { CreditCard, CheckCircle2, Clock, AlertCircle, HelpCircle, Mail } from 'lucide-react'
+import { useSEO } from '@/hooks'
 
 export function RefundPolicyPage() {
+  useSEO({
+    title: 'Cancellation & Refund Policy — CollabSpace',
+    description:
+      'Clear and fair terms governing subscription renewals, cancellations, 14-day free trials, and refund eligibility for CollabSpace.',
+    canonicalPath: '/refund',
+  })
+
   return (
     <LegalLayout
       title="Subscription Cancellation & Refund Policy"

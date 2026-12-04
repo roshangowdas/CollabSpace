@@ -1,8 +1,16 @@
 import React from 'react'
 import { LegalLayout } from './LegalLayout'
 import { Cookie, CheckCircle2, ShieldCheck, Settings, Info } from 'lucide-react'
+import { useSEO } from '@/hooks'
 
 export function CookiePolicyPage() {
+  useSEO({
+    title: 'Cookie & Local Storage Policy — CollabSpace',
+    description:
+      'Transparent disclosure on how CollabSpace uses essential session cookies and browser local storage to authenticate users.',
+    canonicalPath: '/cookies',
+  })
+
   return (
     <LegalLayout
       title="Cookie & Local Storage Policy"

@@ -1,0 +1,17 @@
+{
+  "name": "CollabSpace — The Real-Time Team Operating System",
+  "short_name": "CollabSpace",
+  "description": "High-velocity team collaboration SaaS platform featuring Sprint Kanban, CRDT Collaborative Docs, Infinite Canvas Whiteboards, Real-Time Chat, and 100% PostgreSQL RLS Security.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#191918",
+  "theme_color": "#191918",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

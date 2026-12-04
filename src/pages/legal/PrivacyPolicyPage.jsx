@@ -1,8 +1,16 @@
 import React from 'react'
 import { LegalLayout } from './LegalLayout'
 import { ShieldCheck, Lock, UserCheck, AlertTriangle, FileCheck, Mail } from 'lucide-react'
+import { useSEO } from '@/hooks'
 
 export function PrivacyPolicyPage() {
+  useSEO({
+    title: 'Privacy Policy — CollabSpace',
+    description:
+      'Learn how CollabSpace processes, protects, and respects your personal data in compliance with the DPDP Act 2023 and GDPR.',
+    canonicalPath: '/privacy',
+  })
+
   return (
     <LegalLayout
       title="Privacy Policy"

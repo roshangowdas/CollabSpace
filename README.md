@@ -27,6 +27,7 @@
     <a href="#-database-performance-caching--scalability"><b>Performance &amp; Scale</b></a> •
     <a href="#-quick-start"><b>Quick Start</b></a> •
     <a href="#-security--data-isolation"><b>Security & RLS</b></a> •
+    <a href="#-google-search-optimization-seo--crawlability"><b>Google SEO</b></a> •
     <a href="#-interactive-design-system"><b>Design System</b></a> •
     <a href="#-verification--testing"><b>Test Matrix</b></a> •
     <a href="#-contributing"><b>Contributing</b></a>
@@ -762,6 +763,37 @@ Test Files  10 passed (10)
 ```
 
 </details>
+
+---
+
+## 🔍 Google Search Optimization (SEO) & Crawlability
+
+CollabSpace is engineered with **technical SEO and Google Rich Results** built directly into the build and routing layers to maximize organic search visibility while keeping private workspace routes strictly excluded from search indexes.
+
+### Implemented SEO Architecture
+
+| SEO Layer | Implementation File(s) | Purpose & Search Impact |
+| :--- | :--- | :--- |
+| **Crawl Directives** | [`public/robots.txt`](public/robots.txt) | Explicitly allows `Googlebot` & `Bingbot` on `/`, `/privacy`, `/terms`, `/cookies`, `/refund` while blocking `/dashboard`, `/admin`, `/tasks`, and `/auth` shells |
+| **XML Sitemap** | [`public/sitemap.xml`](public/sitemap.xml) | Declares all public indexable routes with `<lastmod>`, `<changefreq>`, and `<priority>` weights |
+| **Canonical & Robots Meta** | [`index.html`](index.html) | Enforces `<link rel="canonical">`, `index, follow`, `max-image-preview:large`, and `max-snippet:-1` |
+| **JSON-LD Rich Snippets** | [`index.html`](index.html) | Embeds `Schema.org` structured data for `SoftwareApplication`, `Organization`, `WebSite`, and `FAQPage` (enabling Google FAQ & Software rich cards) |
+| **Dynamic Route Metadata** | [`src/hooks/useSEO.js`](src/hooks/useSEO.js) | Dynamically updates `<title>`, `<meta name="description">`, `<link rel="canonical">`, and `noindex` on `404` / private routes |
+| **Social & OpenGraph** | [`public/og-image.svg`](public/og-image.svg), [`index.html`](index.html) | 1200×630 social preview card + Twitter `summary_large_image` metadata |
+| **Edge Rewrite Guard** | [`vercel.json`](vercel.json) | Prevents SPA fallback rewrites from intercepting `/robots.txt`, `/sitemap.xml`, or `/site.webmanifest` |
+
+### 🚀 How to Get Your Site to the Top of Google Search
+
+1. **Set Your Production Domain**:
+   - Replace `https://collabspace.dev` in [`index.html`](index.html), [`public/robots.txt`](public/robots.txt), [`public/sitemap.xml`](public/sitemap.xml), and [`src/hooks/useSEO.js`](src/hooks/useSEO.js) with your live custom domain (e.g., `https://your-app.vercel.app` or your custom `.com`/`.dev` domain).
+2. **Verify Ownership in Google Search Console**:
+   - Go to [Google Search Console](https://search.google.com/search-console) and add your live domain property.
+   - Complete verification via DNS TXT record or the HTML verification tag.
+3. **Submit Your Sitemap**:
+   - In Google Search Console → **Sitemaps**, submit `https://<your-domain>/sitemap.xml`.
+   - Use **URL Inspection** on `https://<your-domain>/` and click **Request Indexing** to trigger an immediate Googlebot crawl.
+4. **Validate Rich Results**:
+   - Test your live URL in Google's [Rich Results Test](https://search.google.com/test/rich-results) to confirm `SoftwareApplication` and `FAQPage` JSON-LD schemas are eligible for enhanced search snippets.
 
 ---
 

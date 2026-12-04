@@ -1,4 +1,5 @@
 import React from 'react'
+import { useSEO } from '@/hooks'
 import {
   LandingNavbar,
   HeroSection,
@@ -12,6 +13,13 @@ import {
 } from '@/components/landing'
 
 export function HomePage() {
+  useSEO({
+    title: 'CollabSpace — The Real-Time Team Operating System',
+    description:
+      'Consolidate your fragmented stack. CollabSpace combines tactile sprint Kanban decks, real-time team channels, CRDT collaborative docs, infinite whiteboards, and 100% PostgreSQL RLS security.',
+    canonicalPath: '/',
+  })
+
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground selection:bg-brand/20 selection:text-brand">
       {/* 1. Navbar with logo and navigation */}
