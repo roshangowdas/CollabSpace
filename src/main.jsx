@@ -10,6 +10,17 @@ import { NotificationProvider } from './contexts/NotificationContext'
 import App from './App'
 import './styles/globals.css'
 
+// Enforce single unified Warm Ivory & Lavender editorial theme
+if (typeof document !== 'undefined') {
+  document.documentElement.classList.remove('dark')
+  try {
+    localStorage.removeItem('theme')
+    localStorage.removeItem('collabspace-theme')
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>

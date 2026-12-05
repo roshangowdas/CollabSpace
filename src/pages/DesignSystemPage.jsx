@@ -128,13 +128,6 @@ export function DesignSystemPage() {
 
             <div className="flex items-center gap-2.5">
               <Button
-                variant="outline"
-                size="sm"
-                onClick={() => document.documentElement.classList.toggle('dark')}
-              >
-                Toggle Theme
-              </Button>
-              <Button
                 variant="brand"
                 size="sm"
                 onClick={() => {

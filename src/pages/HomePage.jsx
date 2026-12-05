@@ -3,7 +3,6 @@ import { useSEO } from '@/hooks'
 import {
   LandingNavbar,
   HeroSection,
-  ProductDashboardPreview,
   FeatureOverview,
   HowItWorks,
   CollaborationBenefits,
@@ -29,10 +28,7 @@ export function HomePage() {
         {/* 2, 3, 4. Hero Section with headline, description, Get Started & Explore Features */}
         <HeroSection />
 
-        {/* 5. Product dashboard preview (Interactive Huly-inspired preview) */}
-        <ProductDashboardPreview />
-
-        {/* 6. Feature overview */}
+        {/* 5. Feature overview */}
         <FeatureOverview />
 
         {/* 7. How It Works */}

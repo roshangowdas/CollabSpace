@@ -178,25 +178,12 @@ export function AccountSettingsPage() {
                 onClick={() => setActiveTab('notifications')}
                 className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition-all text-left w-full cursor-pointer ${
                   activeTab === 'notifications'
-                    ? 'bg-brand text-white shadow-subtle'
+                    ? 'bg-brand text-brand-foreground border border-[#18181B] shadow-subtle'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                 }`}
               >
                 <Bell className="h-4 w-4 shrink-0" />
                 <span>Notifications</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setActiveTab('appearance')}
-                className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition-all text-left w-full cursor-pointer ${
-                  activeTab === 'appearance'
-                    ? 'bg-brand text-white shadow-subtle'
-                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                }`}
-              >
-                <Sun className="h-4 w-4 shrink-0" />
-                <span>Theme & Appearance</span>
               </button>
             </nav>
           </div>
@@ -430,45 +417,6 @@ export function AccountSettingsPage() {
                       checked={notifications.weeklyDigest}
                       onChange={() => toggleNotification('weeklyDigest')}
                     />
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
-            {/* TAB 4: Theme & Appearance */}
-            {activeTab === 'appearance' && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base flex items-center gap-2">
-                    <Sun className="h-4 w-4 text-brand" />
-                    <span>Appearance & Theme</span>
-                  </CardTitle>
-                  <CardDescription>
-                    Customize your interface contrast and visual theme.
-                  </CardDescription>
-                </CardHeader>
-
-                <CardContent className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
-                    <button
-                      type="button"
-                      onClick={() => document.documentElement.classList.remove('dark')}
-                      className="p-4 rounded-xl border text-center space-y-2 hover:border-brand transition-all cursor-pointer bg-white text-zinc-900 shadow-sm"
-                    >
-                      <Sun className="h-6 w-6 mx-auto text-amber-500" />
-                      <div className="text-xs font-semibold">Light Mode</div>
-                      <p className="text-[10px] text-zinc-500">Clean, crisp high-contrast daylight</p>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => document.documentElement.classList.add('dark')}
-                      className="p-4 rounded-xl border text-center space-y-2 hover:border-brand transition-all cursor-pointer bg-zinc-900 text-white shadow-sm"
-                    >
-                      <Moon className="h-6 w-6 mx-auto text-brand" />
-                      <div className="text-xs font-semibold">Dark Mode</div>
-                      <p className="text-[10px] text-zinc-400">Low-glare workspace for evening focus</p>
-                    </button>
                   </div>
                 </CardContent>
               </Card>

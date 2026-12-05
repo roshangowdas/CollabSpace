@@ -60,6 +60,20 @@ create table if not exists public.workspaces (
   updated_at timestamptz default now() not null
 );
 
+-- Ensure columns exist if workspaces was created by earlier 20240102 migration
+alter table public.workspaces add column if not exists description text default '';
+alter table public.workspaces add column if not exists owner_id uuid references public.profiles(id) on delete restrict;
+alter table public.workspaces add column if not exists plan text default 'free';
+do $$
+begin
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'workspaces' and column_name = 'created_by'
+  ) then
+    update public.workspaces set owner_id = created_by where owner_id is null;
+  end if;
+end $$;
+
 create unique index if not exists idx_workspaces_slug_lower
   on public.workspaces (lower(slug));
 create index if not exists idx_workspaces_owner
@@ -75,6 +89,8 @@ create table if not exists public.workspace_members (
   updated_at timestamptz default now() not null,
   unique(workspace_id, user_id)
 );
+
+alter table public.workspace_members add column if not exists updated_at timestamptz default now() not null;
 
 create index if not exists idx_workspace_members_ws
   on public.workspace_members (workspace_id);

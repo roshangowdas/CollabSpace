@@ -4,10 +4,7 @@ import {
   Layers,
   Menu,
   X,
-  Sun,
-  Moon,
   ArrowRight,
-  Sparkles,
   User,
   Settings,
   LogOut,
@@ -61,66 +58,47 @@ export function LandingNavbar() {
     }
   }
 
-  const toggleTheme = () => {
-    document.documentElement.classList.toggle('dark')
-  }
-
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all duration-200 ${
-        isScrolled
-          ? 'bg-background/85 backdrop-blur-md border-b shadow-subtle'
-          : 'bg-transparent border-b border-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-4 sm:px-8">
-        {/* Brand */}
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl skeuo-button-orange text-white shadow-[0_3px_8px_rgba(232,54,13,0.4)] transition-transform duration-200 group-hover:scale-105">
-            <Layers className="h-5 w-5" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-extrabold text-lg tracking-tight text-foreground leading-none">
-              Collab<span className="text-[#FF4D2D]">Space</span>
+    <header className="sticky top-0 z-50 w-full px-4 sm:px-8 pt-3 pb-2 pointer-events-none">
+      <div
+        className={`pointer-events-auto max-w-6xl mx-auto flex h-14 items-center justify-between px-4 sm:px-5 rounded-xl border transition-all duration-200 ${
+          isScrolled
+            ? 'bg-[#FAF9EE]/95 backdrop-blur-md border-[#D8D4C5] shadow-sm'
+            : 'bg-[#FAF9EE]/90 backdrop-blur-sm border-[#E2DFD3]'
+        }`}
+      >
+        {/* Left: Brand + Segmented Pill Switcher */}
+        <div className="flex items-center gap-4">
+          <Link to="/" className="flex items-center gap-2 group">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#18181B] text-[#FAF9EE] transition-transform duration-200 group-hover:scale-105">
+              <Layers className="h-4 w-4" />
+            </div>
+            <span className="font-bold text-base tracking-tight text-[#18181B]">
+              CollabSpace
             </span>
-            <span className="text-[10px] text-muted-foreground font-mono font-medium tracking-wide">
-              Tactile OS
-            </span>
-          </div>
-        </Link>
+          </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-7 text-xs font-medium">
-          {navLinks.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={(e) => handleScrollTo(e, item.href)}
-              className="text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+          {/* Segmented Pill Nav */}
+          <nav className="hidden md:flex items-center bg-[#EFECE0] p-1 rounded-lg border border-[#E2DFD3]/80">
+            {navLinks.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={(e) => handleScrollTo(e, item.href)}
+                className="px-3 py-1 rounded-md text-xs font-medium text-[#585855] transition-all hover:bg-[#FAF9EE] hover:text-[#18181B] cursor-pointer"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
 
-        {/* Action Controls */}
-        <div className="hidden md:flex items-center gap-3">
-          <Tooltip content="Toggle Theme">
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-            >
-              <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-              <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-            </Button>
-          </Tooltip>
-
+        {/* Action Controls (No theme toggle) */}
+        <div className="hidden md:flex items-center gap-2.5">
           {isAuthenticated ? (
             <div className="flex items-center gap-2.5">
               <Link to="/dashboard">
-                <Button size="sm" variant="skeuo-orange">
+                <Button size="sm" variant="brand">
                   Dashboard
                 </Button>
               </Link>
@@ -131,7 +109,7 @@ export function LandingNavbar() {
                 trigger={
                   <button
                     type="button"
-                    className="flex items-center gap-2 px-2 py-1 rounded-lg skeuo-button-tactile dark:skeuo-button-dark cursor-pointer transition-all hover:scale-[1.02]"
+                    className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#EFECE0] border border-[#D8D4C5] hover:border-[#18181B] cursor-pointer transition-all"
                     title="Account Menu"
                   >
                     <Avatar
@@ -139,10 +117,10 @@ export function LandingNavbar() {
                       name={displayName}
                       size="xs"
                     />
-                    <span className="text-xs font-semibold max-w-[100px] truncate text-foreground hidden lg:inline">
+                    <span className="text-xs font-semibold max-w-[100px] truncate text-[#18181B] hidden lg:inline">
                       {displayName}
                     </span>
-                    <ChevronDown className="h-3 w-3 text-muted-foreground" />
+                    <ChevronDown className="h-3 w-3 text-[#6B6B68]" />
                   </button>
                 }
               >
@@ -168,21 +146,21 @@ export function LandingNavbar() {
                 </DropdownMenuItem>
               </DropdownMenu>
 
-              <Button size="sm" variant="skeuo" onClick={logout}>
+              <Button size="sm" variant="outline" onClick={logout}>
                 Sign Out
               </Button>
             </div>
           ) : (
             <>
               <Link to="/login">
-                <Button variant="skeuo" size="sm">
+                <Button variant="ghost" size="sm" className="text-[#585855] hover:text-[#18181B]">
                   Sign In
                 </Button>
               </Link>
 
               <Link to="/register">
-                <Button variant="skeuo-orange" size="sm" rightIcon={ArrowRight}>
-                  Get Started
+                <Button variant="brand" size="sm" rightIcon={ArrowRight}>
+                  Get Started Free
                 </Button>
               </Link>
             </>
@@ -191,20 +169,10 @@ export function LandingNavbar() {
 
         {/* Mobile Hamburger Toggle */}
         <div className="md:hidden flex items-center gap-2">
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-          >
-            <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-            <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-          </Button>
-
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+            className="rounded-md p-1.5 text-[#18181B] hover:bg-[#EFECE0] cursor-pointer"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

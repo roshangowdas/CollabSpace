@@ -186,14 +186,51 @@ export function assertAdminAccess(callerRole) {
  * @returns {Promise<object>}
  */
 export async function getWorkspaceAdminOverview(workspaceId, caller = {}) {
-  if (!workspaceId) throw new Error('Workspace ID is required.')
+  if (!workspaceId && !caller.isSuperAdmin) throw new Error('Workspace ID is required.')
   assertAdminAccess(caller.role)
 
-  if (!isSupabaseConfigured || workspaceId.startsWith('demo-')) {
+  if (!isSupabaseConfigured || (workspaceId?.startsWith('demo-') && !caller.isSuperAdmin)) {
     return {
       workspace: { id: workspaceId, name: 'Workspace', slug: 'workspace', plan: 'Pro' },
       callerRole: caller.role,
       totalMembers: 0,
+      totalProjects: 0,
+      activeProjects: 0,
+      pendingInvites: 0,
+      totalTasks: 0,
+      completedTasks: 0,
+      inProgressTasks: 0,
+      overdueTasks: 0,
+      completionRate: 0,
+    }
+  }
+
+  // Super Admin platform-wide overview via SECURITY DEFINER RPC
+  if (caller.isSuperAdmin) {
+    try {
+      const { data: platformStats, error: rpcErr } = await supabase.rpc(
+        'get_platform_overview_for_admin'
+      )
+      if (!rpcErr && platformStats) {
+        return {
+          workspace: { id: workspaceId || 'platform', name: 'CollabSpace Platform', slug: 'platform', plan: 'Enterprise' },
+          callerRole: caller.role,
+          ...platformStats,
+        }
+      }
+    } catch {
+      // Fall through to workspace-scoped / direct queries
+    }
+  }
+
+  if (!workspaceId || workspaceId.startsWith('demo-')) {
+    const { count: profileCount } = await supabase
+      .from('profiles')
+      .select('id', { count: 'exact', head: true })
+    return {
+      workspace: { id: 'platform', name: 'CollabSpace Platform', slug: 'platform', plan: 'Enterprise' },
+      callerRole: caller.role,
+      totalMembers: profileCount ?? 0,
       totalProjects: 0,
       activeProjects: 0,
       pendingInvites: 0,
@@ -267,17 +304,77 @@ export async function getWorkspaceAdminOverview(workspaceId, caller = {}) {
 }
 
 /**
- * Fetches all members in the workspace for administration.
+ * Fetches all members in the workspace (and all registered/logged-in website
+ * users when invoked by the Super Administrator).
  */
 export async function getAdminWorkspaceMembers(workspaceId, caller = {}) {
-  if (!workspaceId) throw new Error('Workspace ID is required.')
+  if (!workspaceId && !caller.isSuperAdmin) throw new Error('Workspace ID is required.')
   assertAdminAccess(caller.role)
 
-  if (!isSupabaseConfigured || workspaceId.startsWith('demo-')) {
+  if (!isSupabaseConfigured || (workspaceId?.startsWith('demo-') && !caller.isSuperAdmin)) {
     return demoAdminMembers.filter((m) => m.workspace_id === workspaceId || workspaceId === 'demo-ws-acme-corp')
   }
 
   try {
+    // 1. For Super Admin, query platform-wide registered & logged-in users first
+    if (caller.isSuperAdmin) {
+      const { data: platformUsers, error: rpcErr } = await supabase.rpc(
+        'get_platform_users_for_admin'
+      )
+
+      if (!rpcErr && Array.isArray(platformUsers)) {
+        return platformUsers.map((u) => ({
+          id: u.id,
+          user_id: u.user_id,
+          role: u.role || 'Member',
+          joined_at: u.joined_at,
+          last_sign_in_at: u.last_sign_in_at,
+          email_confirmed_at: u.email_confirmed_at,
+          email: u.email || '',
+          workspace_names: u.workspace_names || 'Personal',
+          full_name: u.full_name || 'Team Member',
+          username: u.username || 'member',
+          avatar_url: u.avatar_url || '',
+          bio: u.bio || '',
+        }))
+      }
+
+      // Fallback if RPC migration hasn't been applied yet: query profiles directly
+      // (profiles SELECT is open to authenticated users via RLS)
+      const { data: profilesData, error: profErr } = await supabase
+        .from('profiles')
+        .select('id, full_name, username, avatar_url, bio, role, created_at')
+        .order('created_at', { ascending: false })
+
+      if (!profErr && Array.isArray(profilesData) && profilesData.length > 0) {
+        let wsRoleMap = new Map()
+        if (workspaceId && !workspaceId.startsWith('demo-')) {
+          const { data: wsMembers } = await supabase
+            .from('workspace_members')
+            .select('user_id, role')
+            .eq('workspace_id', workspaceId)
+          for (const wm of wsMembers || []) {
+            wsRoleMap.set(wm.user_id, wm.role)
+          }
+        }
+
+        return profilesData.map((p) => ({
+          id: p.id,
+          user_id: p.id,
+          role: wsRoleMap.get(p.id) || p.role || 'Member',
+          joined_at: p.created_at,
+          full_name: p.full_name || 'Team Member',
+          username: p.username || 'member',
+          avatar_url: p.avatar_url || '',
+          bio: p.bio || '',
+        }))
+      }
+    }
+
+    if (!workspaceId || workspaceId.startsWith('demo-')) {
+      return []
+    }
+
     const { data, error } = await supabase
       .from('workspace_members')
       .select(`
@@ -586,14 +683,45 @@ export async function getAdminWorkspaceProjects(workspaceId, caller = {}) {
  * Fetches workspace administrative activities audit trail.
  */
 export async function getAdminWorkspaceActivities(workspaceId, caller = {}) {
-  if (!workspaceId) return []
+  if (!workspaceId && !caller.isSuperAdmin) return []
   assertAdminAccess(caller.role)
 
-  if (!isSupabaseConfigured || workspaceId.startsWith('demo-')) {
+  if (!isSupabaseConfigured || (workspaceId?.startsWith('demo-') && !caller.isSuperAdmin)) {
     return demoAdminActivities.filter((a) => a.workspace_id === workspaceId || workspaceId === 'demo-ws-acme-corp')
   }
 
   try {
+    // Super Admin platform-wide real activity stream (logins, signups, tasks, projects)
+    if (caller.isSuperAdmin) {
+      const { data: platformActs, error: rpcErr } = await supabase.rpc(
+        'get_platform_activities_for_admin',
+        { p_limit: 100 }
+      )
+      if (!rpcErr && Array.isArray(platformActs)) {
+        return platformActs.map((a) => ({
+          id: a.id,
+          workspace_id: a.workspace_id,
+          workspace_name: a.workspace_name,
+          action: a.action,
+          entity_type: a.entity_type,
+          entity_id: a.entity_id,
+          entity_title: a.entity_title,
+          details: a.details,
+          created_at: a.created_at,
+          user: {
+            id: a.user_id,
+            full_name: a.user_full_name || 'User',
+            username: a.user_username || 'user',
+            avatar_url: a.user_avatar_url || '',
+          },
+        }))
+      }
+    }
+
+    if (!workspaceId || workspaceId.startsWith('demo-')) {
+      return []
+    }
+
     const { data, error } = await supabase
       .from('activity_logs')
       .select(`
@@ -613,7 +741,7 @@ export async function getAdminWorkspaceActivities(workspaceId, caller = {}) {
       `)
       .eq('workspace_id', workspaceId)
       .order('created_at', { ascending: false })
-      .limit(30)
+      .limit(50)
 
     if (error) throw handleDatabaseError(error)
     return data || []

@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom'
 import {
   Layers,
   Menu,
-  Sun,
-  Moon,
   User,
   Settings,
   LogOut,
@@ -27,10 +25,6 @@ export function Header({ onMenuClick }) {
   const displayName = profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'User'
   const userEmail = profile?.email || user?.email || 'user@collabspace.app'
   const avatarUrl = profile?.avatar_url || user?.user_metadata?.avatar_url || ''
-
-  const toggleTheme = () => {
-    document.documentElement.classList.toggle('dark')
-  }
 
   return (
     <header className="sticky top-0 z-30 flex h-14 w-full items-center justify-between border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -62,18 +56,6 @@ export function Header({ onMenuClick }) {
       </div>
 
       <div className="flex items-center gap-2.5">
-        <Tooltip content="Toggle Theme">
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-          >
-            <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-            <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-          </Button>
-        </Tooltip>
-
         {/* Real-time In-App Notification Dropdown */}
         <NotificationDropdown />
 

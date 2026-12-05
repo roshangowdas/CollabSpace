@@ -37,7 +37,7 @@ const WhiteboardsPage = lazy(() => import('@/pages/WhiteboardsPage').then((m) =>
 const WhiteboardCanvasPage = lazy(() => import('@/pages/WhiteboardCanvasPage').then((m) => ({ default: m.WhiteboardCanvasPage })))
 
 const AnalyticsPage = lazy(() => import('@/pages/AnalyticsPage').then((m) => ({ default: m.AnalyticsPage })))
-const WorkspaceAdminPage = lazy(() => import('@/pages/WorkspaceAdminPage').then((m) => ({ default: m.WorkspaceAdminPage })))
+const SuperAdminPage = lazy(() => import('@/pages/SuperAdminPage').then((m) => ({ default: m.SuperAdminPage })))
 const DesignSystemPage = lazy(() => import('@/pages/DesignSystemPage').then((m) => ({ default: m.DesignSystemPage })))
 
 // Legal & Compliance Pages
@@ -212,7 +212,7 @@ export function AppRoutes() {
           />
           <Route
             path="/admin"
-            element={<WorkspaceAdminPage />}
+            element={<SuperAdminPage />}
           />
           <Route
             path="/workspace"

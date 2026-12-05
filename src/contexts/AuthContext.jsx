@@ -17,6 +17,7 @@ import {
   checkUsernameAvailability,
 } from '@/services/profiles'
 import { clearPrivateCache } from '@/lib/queryClient'
+import { logUserActivity } from '@/services/activity'
 
 const AuthContext = createContext(null)
 
@@ -188,6 +189,13 @@ export function AuthProvider({ children }) {
       setSession(result.session)
       setUser(result.session.user)
       await loadProfile(result.session.user)
+      logUserActivity({
+        action: 'signup',
+        entityType: 'user',
+        entityId: result.session.user.id,
+        entityTitle: result.session.user.email || email,
+        details: { full_name: fullName || '' },
+      })
     }
 
     return result
@@ -214,6 +222,13 @@ export function AuthProvider({ children }) {
     setSession(data.session)
     setUser(data.user)
     await loadProfile(data.user)
+    logUserActivity({
+      action: 'login',
+      entityType: 'session',
+      entityId: data.user?.id,
+      entityTitle: data.user?.email || email,
+      details: { method: 'password' },
+    })
     return data
   }
 
@@ -236,6 +251,15 @@ export function AuthProvider({ children }) {
       setIsDemoUser(false)
       toast.success('Signed out from demo session')
       return
+    }
+
+    if (user?.id && !isDemoUser) {
+      await logUserActivity({
+        action: 'logout',
+        entityType: 'session',
+        entityId: user.id,
+        entityTitle: user.email || 'User',
+      })
     }
 
     await authSignOut()
@@ -375,44 +399,6 @@ export function AuthProvider({ children }) {
     }
   }
 
-  const loginAsSuperAdmin = (email = '0243roshan@gmail.com') => {
-    const adminUser = {
-      id: 'admin-roshan-uuid',
-      email,
-      user_metadata: {
-        full_name: 'Roshan (Super Admin)',
-        username: 'roshan_admin',
-        role: 'Owner',
-        avatar_url: '',
-      },
-      created_at: new Date().toISOString(),
-    }
-    const adminProfile = {
-      id: adminUser.id,
-      email: adminUser.email,
-      full_name: 'Roshan (Super Admin)',
-      username: 'roshan_admin',
-      bio: 'Workspace Super Administrator & Platform Owner',
-      avatar_url: '',
-      role: 'Owner',
-      created_at: adminUser.created_at,
-      updated_at: new Date().toISOString(),
-    }
-    setUser(adminUser)
-    setProfile(adminProfile)
-    setSession({ access_token: 'superadmin-token', user: adminUser })
-    setIsDemoUser(true)
-    try {
-      localStorage.setItem(
-        'collabspace-demo-session',
-        JSON.stringify({ user: adminUser, profile: adminProfile, role: 'Owner' })
-      )
-    } catch {
-      // Ignore
-    }
-    return { user: adminUser, profile: adminProfile }
-  }
-
   const value = {
     user,
     session,
@@ -432,7 +418,6 @@ export function AuthProvider({ children }) {
     checkUsername,
     refreshProfile: () => loadProfile(user),
     loginAsDemo,
-    loginAsSuperAdmin,
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
