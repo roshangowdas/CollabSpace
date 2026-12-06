@@ -8,6 +8,7 @@ import {
   FolderKanban,
   Activity,
   ShieldAlert,
+  KeyRound,
   Settings,
   ShieldCheck,
   Menu,
@@ -25,6 +26,8 @@ import {
   SuperAdminUsers,
   SuperAdminWorkspaces,
   SuperAdminProjects,
+  SuperAdminRoles,
+  SuperAdminLogs,
   SuperAdminActivity,
   SuperAdminSecurity,
   SuperAdminSettings,
@@ -32,13 +35,13 @@ import {
 import { Button, Badge, Input, Label, Skeleton } from '@/components/ui'
 
 const NAV_ITEMS = [
-  { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-  { id: 'users', label: 'Users', icon: Users },
-  { id: 'workspaces', label: 'Workspaces', icon: Building2 },
-  { id: 'projects', label: 'Projects', icon: FolderKanban },
-  { id: 'activity', label: 'Platform Activity', icon: Activity },
-  { id: 'security', label: 'Security', icon: ShieldAlert },
-  { id: 'settings', label: 'Settings', icon: Settings },
+  { id: 'overview', label: 'Overview', description: 'Platform statistics and activity', icon: LayoutDashboard },
+  { id: 'users', label: 'User Management', description: 'View and manage registered users', icon: Users },
+  { id: 'workspaces', label: 'Workspace Management', description: 'Manage all workspaces', icon: Building2 },
+  { id: 'projects', label: 'Project Monitoring', description: 'Monitor projects and tasks', icon: FolderKanban },
+  { id: 'roles', label: 'Roles & Permissions', description: 'Manage platform-level access', icon: KeyRound },
+  { id: 'logs', label: 'Activity & Security Logs', description: 'Track important platform events', icon: Activity },
+  { id: 'settings', label: 'Platform Settings', description: 'Configure website settings', icon: Settings },
 ]
 
 export function SuperAdminPage() {
@@ -202,8 +205,8 @@ export function SuperAdminPage() {
               <ShieldCheck className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-xs font-bold leading-none">CollabSpace</p>
-              <p className="text-[10px] text-muted-foreground font-mono">Platform Owner</p>
+              <p className="text-xs font-bold leading-none">CollabSpace Admin</p>
+              <p className="text-[10px] text-muted-foreground font-mono">Super Admin</p>
             </div>
           </div>
           <Badge variant="secondary" className="text-[10px]">SUPER ADMIN</Badge>
@@ -212,20 +215,27 @@ export function SuperAdminPage() {
         <nav className="flex-1 p-3 space-y-1">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon
-            const active = activeTab === item.id
+            const active =
+              activeTab === item.id ||
+              (item.id === 'logs' && (activeTab === 'activity' || activeTab === 'security'))
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleSelectTab(item.id)}
-                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                className={`w-full flex items-start gap-2.5 px-3 py-2 rounded-lg text-left transition-colors cursor-pointer ${
                   active
                     ? 'bg-brand text-brand-foreground border border-[#18181B] font-semibold'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{item.label}</span>
+                <Icon className="h-4 w-4 shrink-0 mt-0.5" />
+                <div className="min-w-0">
+                  <p className="text-xs font-medium leading-tight truncate">{item.label}</p>
+                  <p className={`text-[10px] leading-tight truncate mt-0.5 ${active ? 'opacity-80' : 'text-muted-foreground/80'}`}>
+                    {item.description}
+                  </p>
+                </div>
               </button>
             )
           })}
@@ -237,9 +247,9 @@ export function SuperAdminPage() {
             <p className="text-[10px] text-muted-foreground">Verified Server Role</p>
           </div>
           <div className="flex gap-1.5">
-            <Link to="/dashboard" className="flex-1">
+            <Link to="/" className="flex-1">
               <Button variant="outline" size="xs" className="w-full" leftIcon={ArrowLeft}>
-                App
+                Home
               </Button>
             </Link>
             <Button variant="ghost" size="xs" onClick={logout} leftIcon={LogOut}>
@@ -253,7 +263,7 @@ export function SuperAdminPage() {
       <div className="md:hidden sticky top-0 z-30 h-14 px-4 border-b border-border bg-card flex items-center justify-between">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4" />
-          <span className="font-bold text-sm">Platform Super Admin</span>
+          <span className="font-bold text-sm">CollabSpace Admin</span>
         </div>
         <button
           type="button"
@@ -287,11 +297,27 @@ export function SuperAdminPage() {
       )}
 
       {/* Main Content */}
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border">
+          <div>
+            <h1 className="text-xl font-bold tracking-tight text-foreground">
+              CollabSpace – Super Admin Dashboard
+            </h1>
+            <p className="text-xs text-muted-foreground">
+              {NAV_ITEMS.find((n) => n.id === activeTab)?.description || 'Platform statistics, user directory, and governance'}
+            </p>
+          </div>
+          <Badge variant="secondary" className="text-[10px]">
+            CollabSpace Admin · Super Admin
+          </Badge>
+        </div>
+
         {activeTab === 'overview' && <SuperAdminOverview />}
         {activeTab === 'users' && <SuperAdminUsers />}
         {activeTab === 'workspaces' && <SuperAdminWorkspaces />}
         {activeTab === 'projects' && <SuperAdminProjects />}
+        {activeTab === 'roles' && <SuperAdminRoles />}
+        {activeTab === 'logs' && <SuperAdminLogs />}
         {activeTab === 'activity' && <SuperAdminActivity />}
         {activeTab === 'security' && <SuperAdminSecurity />}
         {activeTab === 'settings' && <SuperAdminSettings />}

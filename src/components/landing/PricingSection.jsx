@@ -27,9 +27,9 @@ export function PricingSection() {
         'Up to 5 workspace members',
         '3 active sprint boards',
         'Unlimited public channels',
-        '1 GB encrypted cloud storage',
+        '1 GB private cloud storage',
         'Standard community support',
-        'Real-time WebSocket sync',
+        'Real-time team sync',
       ],
     },
     {
@@ -44,11 +44,11 @@ export function PricingSection() {
         'Unlimited workspace members',
         'Unlimited sprint boards & backlogs',
         'Private channels & direct messages',
-        '50 GB encrypted cloud storage',
-        'Role-Based Access Control (RBAC)',
+        '50 GB private cloud storage',
+        'Role-based access control',
         'Priority email & chat support',
-        'Full markdown spec documentation',
-        'Custom workspace subdomain',
+        'Collaborative docs & whiteboards',
+        'Custom workspace URL',
       ],
     },
     {
@@ -60,23 +60,23 @@ export function PricingSection() {
       badge: 'Dedicated Scale',
       cta: 'Contact Sales',
       features: [
-        'Dedicated PostgreSQL database tier',
+        'Dedicated isolated database',
         'Custom SAML SSO & Okta integration',
         'Unlimited cloud storage',
         'Comprehensive audit logs & export',
-        '99.9% target availability (Enterprise MSA)',
-        'Dedicated technical account manager',
-        'Custom legal agreements & BAA',
+        '99.9% uptime SLA',
+        'Dedicated account manager',
+        'Custom legal agreements',
       ],
     },
   ]
 
   return (
-    <section id="pricing" className="py-20 md:py-28 border-t bg-background scroll-mt-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-16">
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-1.5 rounded-full border bg-muted/50 px-3 py-1 text-xs font-semibold text-brand">
-            Sample Pricing
+    <section id="pricing" className="py-20 md:py-28 border-t border-[#D8D4C5] bg-[#FAF9EE] scroll-mt-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-14">
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D4C5] bg-[#EFECE0] px-3 py-1 text-xs font-semibold text-[#18181B]">
+            Transparent Pricing
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground">

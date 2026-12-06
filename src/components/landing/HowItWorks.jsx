@@ -15,46 +15,46 @@ const STEPS = [
     icon: Layers,
     title: 'Create Your Workspace',
     description:
-      'Set up your organization in seconds. CollabSpace provisions an isolated PostgreSQL schema partition with dedicated storage buckets and real-time channels.',
-    highlight: 'Instant Provisioning',
+      'Set up a dedicated home for your team in seconds—complete with private file storage, sprint boards, and project channels.',
+    highlight: 'Ready in Seconds',
   },
   {
     step: '02',
     icon: UserPlus,
     title: 'Invite Teammates & Set Roles',
     description:
-      'Invite collaborators via email or direct links. Grant role permissions (Owner, Admin, Member, or Guest) to protect sensitive operational data.',
-    highlight: 'Granular RBAC',
+      'Invite collaborators or external clients via email or link, and assign Owner, Admin, Member, or Guest permissions.',
+    highlight: 'Clear Permissions',
   },
   {
     step: '03',
     icon: Rocket,
-    title: 'Ship with Real-time Velocity',
+    title: 'Plan, Collaborate & Ship',
     description:
-      'Manage tasks across Kanban boards, collaborate in live channels, link project specifications, and monitor team velocity without delays.',
-    highlight: '<50ms Latency',
+      'Move tasks across boards, discuss updates in live channels, co-edit docs, and track team progress from one place.',
+    highlight: 'Zero Context Switching',
   },
 ]
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-20 md:py-28 border-t bg-background scroll-mt-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-16">
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-1.5 rounded-full border bg-muted/50 px-3 py-1 text-xs font-semibold text-brand">
+    <section id="how-it-works" className="py-20 md:py-28 border-t border-[#D8D4C5] bg-[#FAF9EE] scroll-mt-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-14">
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D4C5] bg-[#EFECE0] px-3 py-1 text-xs font-semibold text-[#18181B]">
             Simple 3-Step Setup
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+          <h2 className="font-editorial text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#18181B]">
             How CollabSpace Works
           </h2>
 
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Go from fragmented messaging apps to a unified, production-ready collaboration environment in minutes.
+          <p className="text-sm sm:text-base text-[#585855] leading-relaxed">
+            Go from fragmented tools to a calm, connected team workspace in minutes.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
           {STEPS.map((s, index) => {
             const Icon = s.icon
             return (
@@ -66,29 +66,29 @@ export function HowItWorks() {
                 transition={{ duration: 0.35, delay: index * 0.1 }}
                 className="relative"
               >
-                <Card variant="skeuo" className="h-full border border-black/10 dark:border-white/10 p-6 flex flex-col justify-between space-y-6 hover:-translate-y-1 hover:shadow-skeuo-outer transition-all duration-200">
+                <Card className="h-full rounded-2xl border border-[#D8D4C5] bg-[#EFECE0]/50 p-6 flex flex-col justify-between space-y-6 hover:border-[#18181B] hover:-translate-y-0.5 transition-all duration-200">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-2xl font-extrabold text-[#FF4D2D]/60">
+                      <span className="font-mono text-2xl font-extrabold text-[#18181B]/40">
                         {s.step}
                       </span>
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl skeuo-button-tactile dark:skeuo-button-dark text-[#FF4D2D]">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E4CBF8] border border-[#18181B] text-[#18181B]">
                         <Icon className="h-5 w-5" />
                       </div>
                     </div>
 
-                    <h3 className="text-lg font-bold tracking-tight text-foreground">
+                    <h3 className="text-base font-bold tracking-tight text-[#18181B]">
                       {s.title}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#585855] leading-relaxed">
                       {s.description}
                     </p>
                   </div>
 
-                  <div className="pt-2 border-t border-border/60 flex items-center justify-between text-xs">
-                    <span className="text-muted-foreground font-medium">Outcome:</span>
-                    <Badge variant="skeuo" size="sm">
+                  <div className="pt-3 border-t border-[#D8D4C5] flex items-center justify-between text-xs">
+                    <span className="text-[#6B6B68] font-medium">Outcome:</span>
+                    <Badge variant="outline" size="sm" className="border-[#D8D4C5] bg-[#FAF9EE] text-[#18181B]">
                       {s.highlight}
                     </Badge>
                   </div>

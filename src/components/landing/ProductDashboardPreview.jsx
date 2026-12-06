@@ -39,7 +39,7 @@ export function ProductDashboardPreview() {
             { label: 'Low', variant: 'secondary' },
             { label: 'DevOps', variant: 'outline' },
           ],
-          assignee: 'David Chen',
+          assignee: 'DevOps',
           comments: 2,
         },
         {
@@ -48,7 +48,7 @@ export function ProductDashboardPreview() {
           tags: [
             { label: 'Backend', variant: 'outline' },
           ],
-          assignee: 'Alex Rivera',
+          assignee: 'Backend',
           comments: 4,
         },
       ],
@@ -61,12 +61,12 @@ export function ProductDashboardPreview() {
       cards: [
         {
           id: 'CS-103',
-          title: 'Implement Row Level Security (RLS) for tenant isolation',
+          title: 'Workspace access control & role boundaries',
           tags: [
             { label: 'High', variant: 'destructive' },
             { label: 'Security', variant: 'brand' },
           ],
-          assignee: 'Sarah Jenkins',
+          assignee: 'Security',
           comments: 7,
         },
         {
@@ -76,7 +76,7 @@ export function ProductDashboardPreview() {
             { label: 'Medium', variant: 'warning' },
             { label: 'CRM', variant: 'secondary' },
           ],
-          assignee: 'Marcus Vance',
+          assignee: 'Product',
           comments: 1,
         },
       ],
@@ -89,12 +89,12 @@ export function ProductDashboardPreview() {
       cards: [
         {
           id: 'CS-105',
-          title: 'Supabase Realtime WebSocket presence channel sync',
+          title: 'Live presence & real-time board sync',
           tags: [
             { label: 'Critical', variant: 'destructive' },
             { label: 'Realtime', variant: 'brand' },
           ],
-          assignee: 'Elena Rostova',
+          assignee: 'Frontend',
           comments: 9,
         },
       ],
@@ -112,7 +112,7 @@ export function ProductDashboardPreview() {
             { label: 'Done', variant: 'success' },
             { label: 'Design', variant: 'outline' },
           ],
-          assignee: 'Sarah Jenkins',
+          assignee: 'Design',
           comments: 12,
         },
       ],
@@ -122,30 +122,30 @@ export function ProductDashboardPreview() {
   const inboxMessages = [
     {
       id: 1,
-      sender: 'Elizabeth Reynolds',
-      action: 'mentioned you in',
+      sender: 'Product Team',
+      action: 'updated',
       target: 'Q4 Product Roadmap',
       time: '8m ago',
       unread: true,
-      avatar: 'ER',
+      avatar: 'PT',
     },
     {
       id: 2,
-      sender: 'Sonya Wolf',
+      sender: 'Engineering',
       action: 'joined workspace',
       target: 'Next Platform Project',
       time: '14m ago',
       unread: false,
-      avatar: 'SW',
+      avatar: 'EN',
     },
     {
       id: 3,
-      sender: 'Kenny Osinski',
+      sender: 'Design Lead',
       action: 'commented in #general',
-      target: '"Realtime sync is live with <50ms latency!"',
+      target: '"Sprint review notes are ready!"',
       time: '25m ago',
       unread: false,
-      avatar: 'KO',
+      avatar: 'DL',
     },
   ]
 
@@ -260,8 +260,8 @@ export function ProductDashboardPreview() {
 
             <div className="mt-auto pt-3 border-t border-border/40 flex items-center justify-between text-xs text-muted-foreground">
               <div className="flex items-center gap-2">
-                <Avatar name="Sarah Jenkins" size="xs" status="online" />
-                <span className="text-[11px] text-foreground font-medium truncate">Sarah J.</span>
+                <Avatar name="Team Lead" size="xs" status="online" />
+                <span className="text-[11px] text-foreground font-medium truncate">Team Lead</span>
               </div>
               <Badge variant="brand" size="sm" className="text-[9px] px-1 py-0">PRO</Badge>
             </div>
@@ -282,10 +282,10 @@ export function ProductDashboardPreview() {
 
               <div className="flex items-center gap-2">
                 <AvatarGroup max={3} size="sm">
-                  <Avatar name="Sarah Jenkins" fallback="SJ" />
-                  <Avatar name="Alex Rivera" fallback="AR" />
-                  <Avatar name="David Chen" fallback="DC" />
-                  <Avatar name="Elena Rostova" fallback="ER" />
+                  <Avatar name="Team Lead" fallback="TL" />
+                  <Avatar name="Backend" fallback="BE" />
+                  <Avatar name="DevOps" fallback="DO" />
+                  <Avatar name="Design" fallback="DS" />
                 </AvatarGroup>
               </div>
             </div>

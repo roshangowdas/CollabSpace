@@ -170,6 +170,7 @@ export function SuperAdminUsers() {
                   <th className="py-3 px-4">Workspaces</th>
                   <th className="py-3 px-4">Projects</th>
                   <th className="py-3 px-4">Joined</th>
+                  <th className="py-3 px-4">Last Login</th>
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
@@ -203,6 +204,9 @@ export function SuperAdminUsers() {
                       <td className="py-3 px-4 tabular-nums">{u.projects_count}</td>
                       <td className="py-3 px-4 text-muted-foreground">
                         {new Date(u.created_at).toLocaleDateString()}
+                      </td>
+                      <td className="py-3 px-4 text-muted-foreground">
+                        {u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleString() : 'Never'}
                       </td>
                       <td className="py-3 px-4 text-right space-x-1.5">
                         <Button

@@ -180,10 +180,16 @@ serve(async (req) => {
         adminClient.from('projects').select('created_at').gte('created_at', fourteenDaysAgo),
       ])
 
-      // Active users in last 30 days from auth.users via admin API
+      // Active users & real total registered users from auth.users via admin API
       let activeUsers = 0
+      let authTotalUsers = totalUsersRes.count ?? 0
+      let authNewUsers = newUsersRes.count ?? 0
       const { data: authList } = await adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 })
       if (authList?.users) {
+        authTotalUsers = authList.users.length
+        authNewUsers = authList.users.filter(
+          (u) => u.created_at && u.created_at >= thirtyDaysAgo
+        ).length
         activeUsers = authList.users.filter(
           (u) => u.last_sign_in_at && u.last_sign_in_at >= thirtyDaysAgo
         ).length
@@ -203,9 +209,9 @@ serve(async (req) => {
 
       return jsonResponse({
         stats: {
-          totalUsers: totalUsersRes.count ?? 0,
+          totalUsers: authTotalUsers,
           activeUsers,
-          newUsers: newUsersRes.count ?? 0,
+          newUsers: authNewUsers,
           suspendedUsers: suspendedUsersRes.count ?? 0,
           totalWorkspaces: workspaces.length,
           suspendedWorkspaces: workspaces.filter((w) => w.status === 'suspended').length,
@@ -238,39 +244,23 @@ serve(async (req) => {
       const statusFilter = String(body.status || 'all')
       const verifiedFilter = String(body.verified || 'all')
 
-      let query = adminClient
-        .from('profiles')
-        .select('id, full_name, username, avatar_url, job_title, account_status, suspended_at, created_at', {
-          count: 'exact',
-        })
-        .order('created_at', { ascending: false })
-
-      if (statusFilter === 'active' || statusFilter === 'suspended') {
-        query = query.eq('account_status', statusFilter)
-      }
-
-      if (search) {
-        query = query.or(`full_name.ilike.%${search}%,username.ilike.%${search}%`)
-      }
-
-      const from = (page - 1) * pageSize
-      const to = from + pageSize - 1
-      const { data: profiles, count, error } = await query.range(from, to)
-
-      if (error) {
-        return jsonResponse({ error: 'Failed to query platform users.' }, 500)
-      }
-
-      const userIds = (profiles || []).map((p) => p.id)
-      const [wsMembersRes, projMembersRes, authListRes] = await Promise.all([
-        userIds.length > 0
-          ? adminClient.from('workspace_members').select('user_id').in('user_id', userIds)
-          : Promise.resolve({ data: [] }),
-        userIds.length > 0
-          ? adminClient.from('project_members').select('user_id').in('user_id', userIds)
-          : Promise.resolve({ data: [] }),
+      const [authListRes, profilesRes, wsMembersRes, projMembersRes] = await Promise.all([
         adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 }),
+        adminClient
+          .from('profiles')
+          .select('id, full_name, username, avatar_url, job_title, account_status, suspended_at, created_at'),
+        adminClient.from('workspace_members').select('user_id'),
+        adminClient.from('project_members').select('user_id'),
       ])
+
+      if (authListRes.error) {
+        return jsonResponse({ error: 'Failed to query platform auth users.' }, 500)
+      }
+
+      const profileMap = new Map<string, Record<string, unknown>>()
+      for (const p of profilesRes.data || []) {
+        profileMap.set(p.id, p)
+      }
 
       const wsCountMap = new Map<string, number>()
       for (const row of wsMembersRes.data || []) {
@@ -281,33 +271,33 @@ serve(async (req) => {
         projCountMap.set(row.user_id, (projCountMap.get(row.user_id) || 0) + 1)
       }
 
-      const authMap = new Map<string, Record<string, unknown>>()
-      for (const u of authListRes.data?.users || []) {
-        authMap.set(u.id, {
-          email: u.email || '',
+      let users = (authListRes.data?.users || []).map((u) => {
+        const p = profileMap.get(u.id) || {}
+        const email = u.email || ''
+        const metaName = typeof u.user_metadata?.full_name === 'string' ? u.user_metadata.full_name : ''
+        const metaJob = typeof u.user_metadata?.job_title === 'string' ? u.user_metadata.job_title : ''
+        const fallbackName = email ? email.split('@')[0] : 'User'
+
+        return {
+          id: u.id,
+          full_name: String(p.full_name || metaName || fallbackName),
+          username: String(p.username || fallbackName),
+          avatar_url: String(p.avatar_url || ''),
+          job_title: String(p.job_title || metaJob || ''),
+          email,
           email_verified: Boolean(u.email_confirmed_at),
           last_sign_in_at: u.last_sign_in_at || null,
-        })
-      }
-
-      let users = (profiles || []).map((p) => {
-        const authInfo = authMap.get(p.id) || { email: '', email_verified: false, last_sign_in_at: null }
-        return {
-          id: p.id,
-          full_name: p.full_name,
-          username: p.username,
-          avatar_url: p.avatar_url || '',
-          job_title: p.job_title || '',
-          email: authInfo.email,
-          email_verified: authInfo.email_verified,
-          last_sign_in_at: authInfo.last_sign_in_at,
-          account_status: p.account_status || 'active',
-          suspended_at: p.suspended_at,
-          created_at: p.created_at,
-          workspaces_count: wsCountMap.get(p.id) || 0,
-          projects_count: projCountMap.get(p.id) || 0,
+          account_status: String(p.account_status || 'active'),
+          suspended_at: (p.suspended_at as string | null) || null,
+          created_at: String(p.created_at || u.created_at),
+          workspaces_count: wsCountMap.get(u.id) || 0,
+          projects_count: projCountMap.get(u.id) || 0,
         }
       })
+
+      if (statusFilter === 'active' || statusFilter === 'suspended') {
+        users = users.filter((u) => u.account_status === statusFilter)
+      }
 
       if (verifiedFilter === 'verified') {
         users = users.filter((u) => u.email_verified)
@@ -315,9 +305,28 @@ serve(async (req) => {
         users = users.filter((u) => !u.email_verified)
       }
 
+      if (search) {
+        users = users.filter(
+          (u) =>
+            u.full_name.toLowerCase().includes(search) ||
+            u.username.toLowerCase().includes(search) ||
+            u.email.toLowerCase().includes(search)
+        )
+      }
+
+      users.sort((a, b) => {
+        const aTime = new Date(a.last_sign_in_at || a.created_at).getTime()
+        const bTime = new Date(b.last_sign_in_at || b.created_at).getTime()
+        return bTime - aTime
+      })
+
+      const total = users.length
+      const from = (page - 1) * pageSize
+      const pagedUsers = users.slice(from, from + pageSize)
+
       return jsonResponse({
-        users,
-        pagination: { page, pageSize, total: count ?? users.length },
+        users: pagedUsers,
+        pagination: { page, pageSize, total },
       })
     }
 
@@ -330,7 +339,7 @@ serve(async (req) => {
           .from('profiles')
           .select('id, full_name, username, avatar_url, bio, job_title, account_status, suspended_at, suspended_reason, created_at')
           .eq('id', targetUserId)
-          .single(),
+          .maybeSingle(),
         adminClient.auth.admin.getUserById(targetUserId),
         adminClient
           .from('workspace_members')
@@ -342,11 +351,17 @@ serve(async (req) => {
           .eq('user_id', targetUserId),
       ])
 
-      if (profRes.error || !profRes.data) {
+      const authUser = authRes.data?.user
+      if (!authUser && !profRes.data) {
         return jsonResponse({ error: 'User not found.' }, 404)
       }
 
-      const email = authRes.data?.user?.email || ''
+      const prof = profRes.data || {}
+      const email = authUser?.email || ''
+      const metaName = typeof authUser?.user_metadata?.full_name === 'string' ? authUser.user_metadata.full_name : ''
+      const metaJob = typeof authUser?.user_metadata?.job_title === 'string' ? authUser.user_metadata.job_title : ''
+      const fallbackName = email ? email.split('@')[0] : 'User'
+
       let securityEvents: unknown[] = []
       if (email) {
         const accountHash = await hashAccountEmail(email, salt)
@@ -361,10 +376,19 @@ serve(async (req) => {
 
       return jsonResponse({
         user: {
-          ...profRes.data,
+          id: targetUserId,
+          full_name: prof.full_name || metaName || fallbackName,
+          username: prof.username || fallbackName,
+          avatar_url: prof.avatar_url || '',
+          bio: prof.bio || '',
+          job_title: prof.job_title || metaJob || '',
+          account_status: prof.account_status || 'active',
+          suspended_at: prof.suspended_at || null,
+          suspended_reason: prof.suspended_reason || null,
+          created_at: prof.created_at || authUser?.created_at || new Date().toISOString(),
           email,
-          email_verified: Boolean(authRes.data?.user?.email_confirmed_at),
-          last_sign_in_at: authRes.data?.user?.last_sign_in_at || null,
+          email_verified: Boolean(authUser?.email_confirmed_at),
+          last_sign_in_at: authUser?.last_sign_in_at || null,
         },
         workspaces: wsRes.data || [],
         projects: projRes.data || [],
@@ -396,7 +420,7 @@ serve(async (req) => {
         })
         .eq('id', targetUserId)
         .select('id, full_name, account_status')
-        .single()
+        .maybeSingle()
 
       if (updErr) {
         return jsonResponse({ error: 'Failed to update user account status.' }, 500)

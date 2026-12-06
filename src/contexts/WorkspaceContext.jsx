@@ -18,7 +18,7 @@ const WorkspaceContext = createContext(null)
 const STORAGE_ACTIVE_WORKSPACE_KEY = 'collabspace_current_workspace_id'
 
 export function WorkspaceProvider({ children }) {
-  const { user, profile, isAuthenticated, isDemoUser } = useAuth()
+  const { user, profile, isAuthenticated, isDemoUser, isSuperAdmin, isLoading: isAuthLoading } = useAuth()
   const [workspaces, setWorkspaces] = useState([])
   const [currentWorkspace, setCurrentWorkspace] = useState(null)
   const [members, setMembers] = useState([])
@@ -28,7 +28,11 @@ export function WorkspaceProvider({ children }) {
   // Load workspaces for the authenticated user
   const loadWorkspaces = useCallback(
     async (preferredId = null) => {
-      if (!isAuthenticated || !user) {
+      if (isAuthLoading) {
+        return []
+      }
+
+      if (!isAuthenticated || !user || isSuperAdmin) {
         setWorkspaces([])
         setCurrentWorkspace(null)
         setMembers([])
@@ -109,7 +113,7 @@ export function WorkspaceProvider({ children }) {
         setIsLoadingWorkspaces(false)
       }
     },
-    [isAuthenticated, user, isDemoUser, profile?.full_name]
+    [isAuthLoading, isAuthenticated, user, isDemoUser, isSuperAdmin, profile?.full_name]
   )
 
   // Load members for the current active workspace

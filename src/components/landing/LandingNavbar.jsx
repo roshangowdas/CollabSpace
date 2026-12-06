@@ -26,7 +26,7 @@ import { useAuth } from '@/hooks/useAuth'
 export function LandingNavbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const { isAuthenticated, user, profile, logout } = useAuth()
+  const { isAuthenticated, isSuperAdmin, user, profile, logout } = useAuth()
   const location = useLocation()
 
   const displayName = profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'User'
@@ -114,11 +114,11 @@ export function LandingNavbar() {
                   >
                     <Avatar
                       src={avatarUrl}
-                      name={displayName}
+                      name={isSuperAdmin ? 'Admin' : 'Account'}
                       size="xs"
                     />
                     <span className="text-xs font-semibold max-w-[100px] truncate text-[#18181B] hidden lg:inline">
-                      {displayName}
+                      {isSuperAdmin ? 'Admin Console' : 'Workspace'}
                     </span>
                     <ChevronDown className="h-3 w-3 text-[#6B6B68]" />
                   </button>
@@ -126,20 +126,32 @@ export function LandingNavbar() {
               >
                 <DropdownMenuLabel>
                   <div className="flex flex-col space-y-0.5">
-                    <span className="font-semibold text-xs text-foreground truncate">{displayName}</span>
-                    <span className="text-[10px] text-muted-foreground font-normal truncate">{userEmail}</span>
+                    <span className="font-semibold text-xs text-foreground truncate">
+                      {isSuperAdmin ? 'Platform Admin' : 'Active Session'}
+                    </span>
+                    <span className="text-[10px] text-muted-foreground font-normal truncate">
+                      Signed in
+                    </span>
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <Link to="/profile">
-                  <DropdownMenuItem icon={User}>My Profile</DropdownMenuItem>
-                </Link>
-                <Link to="/settings">
-                  <DropdownMenuItem icon={Settings}>Account Settings</DropdownMenuItem>
-                </Link>
-                <Link to="/dashboard">
-                  <DropdownMenuItem icon={LayoutDashboard}>Dashboard</DropdownMenuItem>
-                </Link>
+                {isSuperAdmin ? (
+                  <Link to="/admin">
+                    <DropdownMenuItem icon={LayoutDashboard}>Admin Console</DropdownMenuItem>
+                  </Link>
+                ) : (
+                  <>
+                    <Link to="/profile">
+                      <DropdownMenuItem icon={User}>My Profile</DropdownMenuItem>
+                    </Link>
+                    <Link to="/settings">
+                      <DropdownMenuItem icon={Settings}>Account Settings</DropdownMenuItem>
+                    </Link>
+                    <Link to="/dashboard">
+                      <DropdownMenuItem icon={LayoutDashboard}>Dashboard</DropdownMenuItem>
+                    </Link>
+                  </>
+                )}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem icon={LogOut} destructive onClick={logout}>
                   Sign Out
@@ -200,27 +212,39 @@ export function LandingNavbar() {
             {isAuthenticated ? (
               <div className="space-y-2">
                 <div className="flex items-center gap-2.5 p-2 rounded-lg skeuo-groove-inset-light dark:skeuo-groove-inset">
-                  <Avatar src={avatarUrl} name={displayName} size="sm" />
+                  <Avatar src={avatarUrl} name={isSuperAdmin ? 'Admin' : 'Account'} size="sm" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold truncate text-foreground">{displayName}</p>
-                    <p className="text-[10px] text-muted-foreground truncate">{userEmail}</p>
+                    <p className="text-xs font-bold truncate text-foreground">
+                      {isSuperAdmin ? 'Admin Console' : 'Active Session'}
+                    </p>
+                    <p className="text-[10px] text-muted-foreground truncate">Signed in</p>
                   </div>
                 </div>
-                <Link to="/profile" onClick={() => setMobileMenuOpen(false)} className="w-full block">
-                  <Button size="sm" variant="skeuo" className="w-full" leftIcon={User}>
-                    My Profile
-                  </Button>
-                </Link>
-                <Link to="/settings" onClick={() => setMobileMenuOpen(false)} className="w-full block">
-                  <Button size="sm" variant="outline" className="w-full" leftIcon={Settings}>
-                    Account Settings
-                  </Button>
-                </Link>
-                <Link to="/dashboard" onClick={() => setMobileMenuOpen(false)} className="w-full block">
-                  <Button size="sm" variant="skeuo-orange" className="w-full">
-                    Dashboard
-                  </Button>
-                </Link>
+                {isSuperAdmin ? (
+                  <Link to="/admin" onClick={() => setMobileMenuOpen(false)} className="w-full block">
+                    <Button size="sm" variant="skeuo-orange" className="w-full">
+                      Admin Console
+                    </Button>
+                  </Link>
+                ) : (
+                  <>
+                    <Link to="/profile" onClick={() => setMobileMenuOpen(false)} className="w-full block">
+                      <Button size="sm" variant="skeuo" className="w-full" leftIcon={User}>
+                        My Profile
+                      </Button>
+                    </Link>
+                    <Link to="/settings" onClick={() => setMobileMenuOpen(false)} className="w-full block">
+                      <Button size="sm" variant="outline" className="w-full" leftIcon={Settings}>
+                        Account Settings
+                      </Button>
+                    </Link>
+                    <Link to="/dashboard" onClick={() => setMobileMenuOpen(false)} className="w-full block">
+                      <Button size="sm" variant="skeuo-orange" className="w-full">
+                        Dashboard
+                      </Button>
+                    </Link>
+                  </>
+                )}
                 <Button size="sm" variant="outline" className="w-full" onClick={logout}>
                   Sign Out
                 </Button>

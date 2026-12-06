@@ -54,8 +54,8 @@ export function HeroSection() {
               transition={{ duration: 0.35, delay: 0.1 }}
               className="text-base sm:text-lg text-[#3F3F3C] max-w-lg leading-relaxed"
             >
-              Your sprints, team chat, CRDT documents, and whiteboards become one calm,
-              real-time workspace — wherever your team works.
+              Plan sprints, chat in real time, co-edit documents, and sketch ideas in one calm,
+              connected workspace — built for teams that move fast.
             </motion.p>
 
             {/* Signature Lavender CTA + Pill Proof Bar */}
@@ -94,65 +94,67 @@ export function HeroSection() {
           >
             <div className="relative w-full max-w-md rounded-[28px] bg-[#111312] text-[#FAF9EE] p-5 sm:p-6 shadow-[0_24px_60px_rgba(24,24,27,0.28)] border border-[#27272A]">
               {/* Top Status Bar */}
-              <div className="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA] pb-4 border-b border-white/10">
+              <div className="flex items-center justify-between text-xs font-medium text-[#A1A1AA] pb-4 border-b border-white/10">
                 <span className="flex items-center gap-2 text-[#FAF9EE] font-semibold">
                   <span className="h-2 w-2 rounded-full bg-[#E4CBF8]" />
-                  Engineering Sprint #14
+                  Team Workspace
                 </span>
-                <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-[#E4CBF8]">
-                  LIVE SYNC
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-[#E4CBF8] font-medium">
+                  Live
                 </span>
               </div>
 
-              {/* Simulated Workspace Feed + Kanban Cards */}
-              <div className="space-y-3 py-4">
-                <div className="rounded-xl bg-[#1A1D1B] border border-white/10 p-3.5 space-y-2">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-semibold text-[#FAF9EE] flex items-center gap-1.5">
-                      <MessageSquare className="h-3.5 w-3.5 text-[#E4CBF8]" />
-                      #product-launch
-                    </span>
-                    <span className="text-[#71717A] font-mono">just now</span>
+              {/* Clean Product Capability Rows */}
+              <div className="space-y-2.5 py-4">
+                <div className="flex items-center justify-between gap-3 rounded-xl bg-[#1A1D1B] border border-white/10 px-4 py-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <Kanban className="h-4 w-4 text-[#E4CBF8] shrink-0" />
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-[#FAF9EE]">Kanban Boards</p>
+                      <p className="text-xs text-[#A1A1AA] truncate">Plan sprints and track priorities</p>
+                    </div>
                   </div>
-                  <p className="text-xs text-[#D4D4D8] leading-relaxed">
-                    Just shipped the real-time CRDT editor and brute-force auth guard. Everything looks crisp on production.
-                  </p>
+                  <span className="shrink-0 text-[11px] px-2.5 py-0.5 rounded-md bg-[#E4CBF8] text-[#18181B] font-semibold">
+                    Visual
+                  </span>
                 </div>
 
-                <div className="rounded-xl bg-[#1A1D1B] border border-white/10 p-3.5 space-y-2.5">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-semibold text-[#FAF9EE] flex items-center gap-1.5">
-                      <Kanban className="h-3.5 w-3.5 text-[#E4CBF8]" />
-                      Sprint Board • In Review
-                    </span>
-                    <span className="text-[10px] font-mono text-emerald-400">3/3 checks</span>
+                <div className="flex items-center justify-between gap-3 rounded-xl bg-[#1A1D1B] border border-white/10 px-4 py-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <MessageSquare className="h-4 w-4 text-[#E4CBF8] shrink-0" />
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-[#FAF9EE]">Team Channels</p>
+                      <p className="text-xs text-[#A1A1AA] truncate">Real-time project discussions</p>
+                    </div>
                   </div>
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#E4E4E7] bg-white/5 rounded-lg px-3 py-2">
-                    <span className="truncate">CS-104 • Row Level Security Audit</span>
-                    <span className="shrink-0 text-[10px] px-2 py-0.5 rounded bg-[#E4CBF8] text-[#18181B] font-semibold">
-                      Done
-                    </span>
+                  <span className="shrink-0 text-[11px] px-2.5 py-0.5 rounded-md bg-white/10 text-[#FAF9EE] font-medium">
+                    Instant
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 rounded-xl bg-[#1A1D1B] border border-white/10 px-4 py-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <FileText className="h-4 w-4 text-[#E4CBF8] shrink-0" />
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-[#FAF9EE]">Shared Docs</p>
+                      <p className="text-xs text-[#A1A1AA] truncate">Co-edit notes and roadmaps together</p>
+                    </div>
                   </div>
+                  <span className="shrink-0 text-[11px] px-2.5 py-0.5 rounded-md bg-white/10 text-[#FAF9EE] font-medium">
+                    Synced
+                  </span>
                 </div>
               </div>
 
-              {/* Signature Lavender + Ivory Floating Action Pill */}
-              <div className="flex items-center justify-between pt-2">
-                <div className="flex items-center gap-2 text-[11px] text-[#A1A1AA]">
-                  <Users className="h-3.5 w-3.5 text-[#E4CBF8]" />
-                  <span>4 teammates active</span>
-                </div>
-
+              {/* Clean Footer Bar */}
+              <div className="flex items-center justify-between pt-3 border-t border-white/10 text-xs text-[#A1A1AA]">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#E4CBF8] text-[#18181B] shadow-md">
-                    <FileText className="h-4 w-4" />
-                  </span>
-                  <span className="inline-flex h-9 px-4 items-center justify-center rounded-full bg-[#E4CBF8] text-[#18181B] font-mono text-xs font-bold shadow-md">
-                    |||| 24ms
-                  </span>
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FAF9EE] text-[#18181B] shadow-md">
-                    <Check className="h-4 w-4" />
-                  </span>
+                  <Shield className="h-3.5 w-3.5 text-[#E4CBF8]" />
+                  <span>Private workspace isolation</span>
+                </div>
+                <div className="flex items-center gap-1.5 text-[#FAF9EE] font-medium">
+                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>Ready</span>
                 </div>
               </div>
             </div>

@@ -4,7 +4,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { Skeleton, SkeletonCard, SkeletonAvatar } from '@/components/ui/Skeleton'
 
 export function ProtectedRoute({ children }) {
-  const { isAuthenticated, isLoading } = useAuth()
+  const { isAuthenticated, isLoading, isSuperAdmin } = useAuth()
   const location = useLocation()
 
   if (isLoading) {
@@ -26,6 +26,11 @@ export function ProtectedRoute({ children }) {
 
   if (!isAuthenticated) {
     return <Navigate to="/login" state={{ from: location }} replace />
+  }
+
+  // Super Admin exclusively accesses the Platform Admin Console (/admin)
+  if (isSuperAdmin) {
+    return <Navigate to="/admin" replace />
   }
 
   return children

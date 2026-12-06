@@ -7,17 +7,17 @@ const FAQS = [
   {
     question: 'What is CollabSpace?',
     answer:
-      'CollabSpace is a unified team collaboration SaaS platform that integrates sprint Kanban tracking, real-time channels and direct messaging, live collaborative documentation, and enterprise role permissions into one high-velocity shared workspace.',
+      'CollabSpace is an all-in-one team workspace that brings together Kanban sprint boards, real-time team chat, live collaborative documents, whiteboards, and role-based permissions in one place.',
   },
   {
-    question: 'How does real-time synchronization work?',
+    question: 'How does real-time collaboration work?',
     answer:
-      'CollabSpace utilizes Supabase Realtime WebSocket channels to broadcast state changes across all connected clients in under 50 milliseconds. When a teammate moves a card, sends a message, or edits a document, your UI updates instantaneously.',
+      'Every update—moving a task card, sending a message, or editing a document—syncs across your team’s screens in real time so everyone stays aligned without refreshing.',
   },
   {
     question: 'How is data isolated between different workspaces?',
     answer:
-      'Security is enforced at the database layer using PostgreSQL Row Level Security (RLS) policies. Every application table validates workspace membership before returning any row, guaranteeing complete multi-tenant privacy.',
+      'Each workspace is strictly isolated at the database and storage level. Only authorized members of your workspace can view or edit your projects, discussions, and files.',
   },
   {
     question: 'Can I invite external guests or contractors?',
@@ -40,20 +40,20 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState(0)
 
   return (
-    <section id="faq" className="py-20 md:py-28 border-t bg-muted/20 scroll-mt-12">
+    <section id="faq" className="py-20 md:py-28 border-t border-[#D8D4C5] bg-[#EFECE0]/55 scroll-mt-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-12">
-        <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-1.5 rounded-full border bg-background px-3 py-1 text-xs font-semibold text-brand">
-            <HelpCircle className="h-3.5 w-3.5" />
+        <div className="text-center space-y-3">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D4C5] bg-[#FAF9EE] px-3 py-1 text-xs font-semibold text-[#18181B]">
+            <HelpCircle className="h-3.5 w-3.5 text-[#18181B]" />
             Frequently Asked Questions
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          <h2 className="font-editorial text-3xl sm:text-4xl tracking-tight text-[#18181B]">
             Got Questions? We Have Answers.
           </h2>
 
-          <p className="text-sm text-muted-foreground max-w-xl mx-auto">
-            Everything you need to know about CollabSpace architecture, security, and team management.
+          <p className="text-sm text-[#585855] max-w-xl mx-auto">
+            Everything you need to know about getting started, security, and team permissions.
           </p>
         </div>
 
@@ -63,8 +63,8 @@ export function FAQSection() {
             return (
               <Card
                 key={faq.question}
-                className={`border transition-colors ${
-                  isOpen ? 'border-brand/40 bg-card shadow-subtle' : 'border-border/80 bg-card/60'
+                className={`rounded-2xl border transition-colors ${
+                  isOpen ? 'border-[#18181B] bg-[#FAF9EE]' : 'border-[#D8D4C5] bg-[#FAF9EE]/80'
                 }`}
               >
                 <button

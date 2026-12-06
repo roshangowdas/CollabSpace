@@ -16,64 +16,64 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, Badge } from
 const FEATURES = [
   {
     icon: Kanban,
-    title: 'High-Velocity Kanban Boards',
+    title: 'Kanban Sprint Boards',
     description:
-      'Manage complex sprint cycles, backlogs, priorities, and deadlines with drag-and-drop workflow columns synchronized across your entire team in real time.',
-    badge: 'Sprint Management',
+      'Organize backlogs, set priorities, and track deadlines with drag-and-drop boards that update live for your entire team.',
+    badge: 'Task Tracking',
   },
   {
     icon: MessageSquare,
-    title: 'Real-time Channels & Threads',
+    title: 'Real-Time Team Chat',
     description:
-      'Zero-latency team messaging powered by Supabase WebSocket channels. Topic-specific streams, instant mentions, reactions, and typing indicators.',
-    badge: '50ms Latency',
+      'Keep conversations organized by project and topic with instant messages, threads, reactions, and live teammate presence.',
+    badge: 'Instant Sync',
   },
   {
     icon: FileText,
-    title: 'Collaborative Notes & Specs',
+    title: 'Live Co-Authored Docs',
     description:
-      'Live markdown documents and engineering specs integrated directly with your issues. Link notes to tasks without switching between multiple apps.',
+      'Write meeting notes, project specs, and team playbooks together in real time—linked directly to your active tasks.',
     badge: 'Unified Docs',
   },
   {
     icon: ShieldCheck,
-    title: 'PostgreSQL Row Level Security',
+    title: 'Workspace Data Isolation',
     description:
-      'Strict multi-tenant data isolation enforced directly at the database engine level. Never rely on leaky frontend-only role checks.',
-    badge: 'Enterprise Security',
+      'Keep every organization’s projects, files, and conversations strictly private with verified server-side access controls.',
+    badge: 'Privacy First',
   },
   {
     icon: Users,
-    title: 'Granular Workspace RBAC',
+    title: 'Role-Based Permissions',
     description:
-      'Easily administer team permissions with tailored roles: Owner, Admin, Member, and Guest Viewer. Protect proprietary files and settings.',
-    badge: 'Multi-Tenancy',
+      'Assign Owner, Admin, Member, or Guest roles in seconds so every collaborator has the exact access they need.',
+    badge: 'Access Control',
   },
   {
     icon: Bell,
-    title: 'Consolidated Activity Stream',
+    title: 'Unified Activity & Alerts',
     description:
-      'Never miss a critical task assignment, PR merge, or team mention with an intelligent unified activity stream and instant Sonner toast alerts.',
+      'Stay on top of task assignments, mentions, and project milestones without digging through noisy email threads.',
     badge: 'Smart Inbox',
   },
 ]
 
 export function FeatureOverview() {
   return (
-    <section id="features" className="py-20 md:py-28 border-t bg-muted/20 scroll-mt-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-16">
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-1.5 rounded-full border bg-background px-3 py-1 text-xs font-semibold text-brand">
-            <Zap className="h-3.5 w-3.5" />
+    <section id="features" className="py-20 md:py-28 border-t border-[#D8D4C5] bg-[#EFECE0]/55 scroll-mt-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-14">
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D4C5] bg-[#FAF9EE] px-3 py-1 text-xs font-semibold text-[#18181B]">
+            <Zap className="h-3.5 w-3.5 text-[#18181B]" />
             Core Capabilities
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-            Engineered for Modern Product Teams
+          <h2 className="font-editorial text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#18181B]">
+            Everything Your Team Needs in One Place
           </h2>
 
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Eliminate context switching between disconnected tools. CollabSpace consolidates your team's essential daily workflows into one seamless interface.
+          <p className="text-sm sm:text-base text-[#585855] leading-relaxed">
+            Replace scattered chats, spreadsheets, and docs. CollabSpace brings your team&apos;s daily work into one focused workspace.
           </p>
         </div>
 
@@ -88,23 +88,23 @@ export function FeatureOverview() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: index * 0.05 }}
               >
-                <Card variant="skeuo" className="h-full border border-black/10 dark:border-white/10 hover:-translate-y-1 hover:shadow-skeuo-outer transition-all duration-200">
+                <Card className="h-full rounded-2xl border border-[#D8D4C5] bg-[#FAF9EE] hover:border-[#18181B] hover:-translate-y-0.5 transition-all duration-200 shadow-sm">
                   <CardHeader className="p-6 pb-3 space-y-3">
                     <div className="flex items-center justify-between">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl skeuo-button-tactile dark:skeuo-button-dark text-[#FF4D2D]">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E4CBF8] border border-[#18181B] text-[#18181B]">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <Badge variant="skeuo" size="sm" className="font-mono text-[10px]">
+                      <Badge variant="outline" size="sm" className="font-mono text-[10px] border-[#D8D4C5] bg-[#EFECE0] text-[#585855]">
                         {feat.badge}
                       </Badge>
                     </div>
 
-                    <CardTitle className="text-lg font-bold tracking-tight text-foreground pt-1">
+                    <CardTitle className="text-base font-bold tracking-tight text-[#18181B] pt-1">
                       {feat.title}
                     </CardTitle>
                   </CardHeader>
 
-                  <CardContent className="p-6 pt-0 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  <CardContent className="p-6 pt-0 text-xs sm:text-sm text-[#585855] leading-relaxed">
                     {feat.description}
                   </CardContent>
                 </Card>

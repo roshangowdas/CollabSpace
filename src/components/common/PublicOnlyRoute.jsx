@@ -4,7 +4,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { Skeleton } from '@/components/ui/Skeleton'
 
 export function PublicOnlyRoute({ children }) {
-  const { isAuthenticated, isLoading } = useAuth()
+  const { isAuthenticated, isLoading, isSuperAdmin } = useAuth()
   const location = useLocation()
 
   if (isLoading) {
@@ -16,6 +16,9 @@ export function PublicOnlyRoute({ children }) {
   }
 
   if (isAuthenticated) {
+    if (isSuperAdmin) {
+      return <Navigate to="/admin" replace />
+    }
     const from = location.state?.from?.pathname || '/dashboard'
     return <Navigate to={from} replace />
   }

@@ -27,6 +27,24 @@ export function AuthProvider({ children }) {
   const [profile, setProfile] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
   const [isDemoUser, setIsDemoUser] = useState(false)
+  const [isSuperAdmin, setIsSuperAdmin] = useState(false)
+
+  // Verify server-side Platform Super Admin status (never hardcoded on client)
+  const checkSuperAdminStatus = async (currentUser) => {
+    if (!currentUser || !isSupabaseConfigured || currentUser.id?.startsWith('demo-')) {
+      setIsSuperAdmin(false)
+      return false
+    }
+    try {
+      const { data, error } = await supabase.rpc('is_super_admin')
+      const verified = !error && data === true
+      setIsSuperAdmin(verified)
+      return verified
+    } catch {
+      setIsSuperAdmin(false)
+      return false
+    }
+  }
 
   // Load user profile from Supabase profiles table
   const loadProfile = async (currentUser) => {
@@ -119,11 +137,15 @@ export function AuthProvider({ children }) {
         setSession(initialSession)
         setUser(initialSession.user)
         try {
-          await loadProfile(initialSession.user)
+          await Promise.all([
+            loadProfile(initialSession.user),
+            checkSuperAdminStatus(initialSession.user),
+          ])
         } finally {
           if (isMounted) setIsLoading(false)
         }
       } else {
+        setIsSuperAdmin(false)
         setIsLoading(false)
       }
     })
@@ -141,11 +163,15 @@ export function AuthProvider({ children }) {
         setUser(null)
         setProfile(null)
         setIsDemoUser(false)
+        setIsSuperAdmin(false)
       } else if (event === 'SIGNED_IN' || event === 'USER_UPDATED') {
         setSession(currentSession)
         setUser(currentSession?.user || null)
         if (currentSession?.user) {
-          await loadProfile(currentSession.user)
+          await Promise.all([
+            loadProfile(currentSession.user),
+            checkSuperAdminStatus(currentSession.user),
+          ])
         }
       } else if (event === 'PASSWORD_RECOVERY') {
         toast.info('Password recovery mode active', {
@@ -221,7 +247,10 @@ export function AuthProvider({ children }) {
     setIsDemoUser(false)
     setSession(data.session)
     setUser(data.user)
-    await loadProfile(data.user)
+    const [, isAdmin] = await Promise.all([
+      loadProfile(data.user),
+      checkSuperAdminStatus(data.user),
+    ])
     logUserActivity({
       action: 'login',
       entityType: 'session',
@@ -229,7 +258,7 @@ export function AuthProvider({ children }) {
       entityTitle: data.user?.email || email,
       details: { method: 'password' },
     })
-    return data
+    return { ...data, isSuperAdmin: isAdmin }
   }
 
   /**
@@ -266,6 +295,7 @@ export function AuthProvider({ children }) {
     setUser(null)
     setSession(null)
     setProfile(null)
+    setIsSuperAdmin(false)
     toast.success('Signed out successfully')
   }
 
@@ -407,6 +437,7 @@ export function AuthProvider({ children }) {
     isAuthenticated: Boolean(user),
     isConfigured: isSupabaseConfigured,
     isDemoUser,
+    isSuperAdmin,
     login,
     register,
     logout,

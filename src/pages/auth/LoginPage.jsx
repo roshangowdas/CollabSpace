@@ -69,12 +69,13 @@ export function LoginPage() {
         return
       }
 
-      await login(values.email, values.password, captchaToken || undefined)
+      const result = await login(values.email, values.password, captchaToken || undefined)
       setIsSuccess(true)
       setCooldownSeconds(0)
       setCaptchaRequired(false)
       toast.success('Signed in successfully!')
-      setTimeout(() => navigate(from, { replace: true }), 600)
+      const destination = result?.isSuperAdmin ? '/admin' : from
+      setTimeout(() => navigate(destination, { replace: true }), 600)
     } catch (err) {
       setAuthError(err.message || 'Invalid email or password.')
       if (err.retryAfterSeconds > 0) {

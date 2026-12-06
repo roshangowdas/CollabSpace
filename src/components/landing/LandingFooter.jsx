@@ -17,18 +17,16 @@ export function LandingFooter() {
   }
 
   return (
-    <footer className="border-t bg-muted/40 text-muted-foreground" role="contentinfo" aria-label="CollabSpace Site Footer">
+    <footer className="border-t border-[#D8D4C5] bg-[#FAF9EE] text-[#585855]" role="contentinfo" aria-label="CollabSpace Site Footer">
       {/* Bottom CTA Pre-footer banner */}
-      <div className="border-b bg-gradient-to-b from-transparent to-muted/60 py-16 px-4 sm:px-8">
-        <div className="max-w-5xl mx-auto rounded-lg border border-border bg-card p-8 sm:p-12 text-center space-y-6 shadow-21 backdrop-blur relative overflow-hidden">
-          <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-brand/10 rounded-full blur-3xl pointer-events-none" />
-
+      <div className="border-b border-[#D8D4C5] py-16 px-4 sm:px-8">
+        <div className="max-w-5xl mx-auto rounded-2xl border border-[#D8D4C5] bg-[#EFECE0] p-8 sm:p-12 text-center space-y-6 relative overflow-hidden">
           <div className="space-y-3 max-w-2xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
+            <h2 className="font-editorial text-2xl sm:text-3xl md:text-4xl tracking-tight text-[#18181B]">
               Ready to Accelerate Your Team’s Velocity?
             </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground">
-              Join modern software teams shipping faster with CollabSpace. Start your free 14-day team trial today.
+            <p className="text-xs sm:text-sm text-[#585855]">
+              Join modern teams shipping faster with CollabSpace. Start your free workspace today.
             </p>
           </div>
 
@@ -63,17 +61,8 @@ export function LandingFooter() {
             </Link>
 
             <p className="text-xs text-muted-foreground max-w-xs leading-relaxed">
-              The high-velocity team collaboration SaaS. Kanban sprint boards, real-time channels, collaborative documentation, and multi-tenant security.
+              The all-in-one team workspace for Kanban sprint boards, real-time channels, collaborative docs, and secure file sharing.
             </p>
-
-            <div className="space-y-1.5 text-[11px] text-muted-foreground">
-              <div className="font-medium text-foreground flex items-center gap-1.5">
-                <Building2 className="h-3.5 w-3.5 text-brand" />
-                CollabSpace Technologies Pvt. Ltd.
-              </div>
-              <div>Bangalore, Karnataka, India • PIN: 560001</div>
-              <div>Grievance Desk: <a href="mailto:grievance@collabspace.app" className="text-brand hover:underline">grievance@collabspace.app</a></div>
-            </div>
 
             <div className="flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 pt-1">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
