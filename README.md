@@ -805,7 +805,7 @@ CollabSpace is engineered with **technical SEO and Google Rich Results** built d
 | `/login` | User Authentication Portal | **Public Only** |
 | `/register` | Team Sign-Up Flow | **Public Only** |
 | `/dashboard` | Authenticated User Overview Hub | **Protected** |
-| `/admin` | Dedicated Single Super Admin Portal | **Super Admin Gate** |
+| `/admin` | CollabSpace – Super Admin Dashboard (Overview, Users, Workspaces, Projects, Roles, Logs, Settings) | **Super Admin Exclusive** |
 | `/projects` | Workspace Projects & Deadlines | **Protected** |
 | `/tasks` | Interactive Drag-and-Drop Kanban Board | **Protected** |
 | `/chat` | Real-Time Project Messaging Channels | **Protected** |
@@ -814,6 +814,15 @@ CollabSpace is engineered with **technical SEO and Google Rich Results** built d
 | `/analytics` | Dynamic KPI Charts & Member Workloads | **Protected** |
 | `/settings` | User Profile & Security Configuration | **Protected** |
 | `/privacy`, `/terms` | Legal Policies & DPDP Act Compliance | **Public** |
+
+---
+
+## 🛡️ Platform Security & Super Admin Governance
+
+- **Exclusive Super Admin Console (`/admin`)**: Verified server-side via `public.is_super_admin()` and `public.platform_admins` (never hardcoded client credentials). Authenticated Super Admins are automatically routed strictly to `/admin` and isolated from standard user workspace routes.
+- **Real-World User & Activity Directory**: `super-admin-api` Edge Function and PostgreSQL `SECURITY DEFINER` RPCs query `auth.users` merged with `public.profiles`, displaying **Last Login** timestamps, account verification status, and platform-level `login` / `signup` / `logout` activity logs.
+- **Strict Browser & Edge Security Headers**: Configured `Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, and `Cross-Origin-Opener-Policy: same-origin` across [`index.html`](index.html) and [`vercel.json`](vercel.json).
+- **Privacy-First Public Landing Page**: Unified Warm Editorial (`#FAF9EE`, `#EFECE0`, `#E4CBF8`, `#18181B`) UI/UX with zero personal names, emails, addresses, or internal user counts exposed publicly.
 
 ---
 
@@ -833,7 +842,8 @@ CollabSpace is completely **open source**! We warmly welcome contributors from a
 2. npm install
 3. cp .env.example .env     # Add your Supabase credentials
 4. npm run dev             # Frontend on localhost:5173
-5. npm test                # Verify all 85 unit tests pass
+5. npm test                # Verify all 105 unit tests (13 files) pass
+6. node scripts/test_security_audit.js  # Verify all 17 security audit checks pass
 ```
 
 > 📘 **Detailed Contributing Guide**:  
