@@ -94,11 +94,7 @@ export function AppRoutes() {
           />
           <Route
             path="/reset-password"
-            element={
-              <PublicOnlyRoute>
-                <ResetPasswordPage />
-              </PublicOnlyRoute>
-            }
+            element={<ResetPasswordPage />}
           />
 
           {/* Protected Routes (requires active Supabase session) */}

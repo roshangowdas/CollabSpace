@@ -14,16 +14,24 @@ import {
   Sparkles
 } from 'lucide-react'
 import { toast } from 'sonner'
-import { loginSchema } from '@/utils/validators'
+import { loginSchema, otpLoginRequestSchema } from '@/utils/validators'
 import { useAuth } from '@/hooks/useAuth'
 import { resendVerificationEmail } from '@/services/auth'
-import { AuthCooldownBanner, TurnstileCaptchaWidget } from '@/components/auth'
+import {
+  AuthCooldownBanner,
+  TurnstileCaptchaWidget,
+  OtpVerificationStep,
+} from '@/components/auth'
 import { Button, Input, Label, Checkbox, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui'
 
 export function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
-  const { login, loginAsDemo, isConfigured } = useAuth()
+  const { login, sendLoginOtp, verifyOtp, resendOtp, loginAsDemo, isConfigured } = useAuth()
+  const [authMode, setAuthMode] = useState('password') // 'password' | 'otp'
+  const [otpStep, setOtpStep] = useState('request') // 'request' | 'verify'
+  const [otpType, setOtpType] = useState('email') // 'email' | 'signup'
+  const [otpEmail, setOtpEmail] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [authError, setAuthError] = useState(null)
   const [cooldownSeconds, setCooldownSeconds] = useState(0)
@@ -48,6 +56,19 @@ export function LoginPage() {
       email: '',
       password: '',
       rememberMe: false,
+    },
+  })
+
+  const {
+    register: registerOtp,
+    handleSubmit: handleOtpSubmit,
+    setValue: setOtpValue,
+    formState: { errors: otpErrors },
+  } = useForm({
+    resolver: zodResolver(otpLoginRequestSchema),
+    mode: 'onTouched',
+    defaultValues: {
+      email: '',
     },
   })
 
@@ -126,6 +147,66 @@ export function LoginPage() {
     }
   }
 
+  const handleModeSwitch = (nextMode) => {
+    if (nextMode === authMode) return
+    setAuthMode(nextMode)
+    setOtpStep('request')
+    setOtpType('email')
+    setAuthError(null)
+    setCooldownSeconds(0)
+    setCaptchaRequired(false)
+    setCaptchaToken('')
+    if (nextMode === 'otp') {
+      const currentEmail = getValues('email')
+      if (currentEmail) setOtpValue('email', currentEmail)
+    }
+  }
+
+  const onOtpRequestSubmit = async (values) => {
+    setIsLoading(true)
+    setAuthError(null)
+    const cleanEmail = values.email.trim().toLowerCase()
+
+    try {
+      await sendLoginOtp(cleanEmail, captchaToken || undefined)
+      setOtpEmail(cleanEmail)
+      setOtpType('email')
+      setOtpStep('verify')
+      setCooldownSeconds(0)
+      setCaptchaRequired(false)
+      toast.success('Verification email sent!', {
+        description: `Check ${cleanEmail} for your sign-in link or 6-digit code.`,
+      })
+    } catch (err) {
+      setAuthError(err.message || 'Unable to send verification code.')
+      if (err.retryAfterSeconds > 0) {
+        setCooldownSeconds(err.retryAfterSeconds)
+      }
+      if (err.captchaRequired) {
+        setCaptchaRequired(true)
+        setCaptchaToken('')
+      }
+      toast.error('Could not send code', {
+        description: err.message,
+      })
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleOpenSignupOtp = () => {
+    const emailToVerify = getValues('email')?.trim().toLowerCase()
+    if (!emailToVerify) {
+      toast.error('Please enter your work email first.')
+      return
+    }
+    setAuthError(null)
+    setOtpEmail(emailToVerify)
+    setOtpType('signup')
+    setAuthMode('otp')
+    setOtpStep('verify')
+  }
+
   return (
     <div className="min-h-screen flex flex-col justify-center items-center px-4 py-12 bg-gradient-to-b from-muted/30 via-background to-background text-foreground">
       {/* Background ambient lighting */}
@@ -157,35 +238,185 @@ export function LoginPage() {
 
         {/* Main Card */}
         <Card className="border-border/80 shadow-elevated bg-card">
-          <form onSubmit={handleSubmit(onSubmit)} noValidate>
-            <CardContent className="p-6 sm:p-8 space-y-4">
-              {/* Form level error alert & server cooldown countdown */}
-              <AuthCooldownBanner
-                error={authError}
-                retryAfterSeconds={cooldownSeconds}
-                onCooldownEnd={() => {
-                  setCooldownSeconds(0)
-                  setAuthError(null)
+          {authMode === 'otp' && otpStep === 'verify' ? (
+            <CardContent className="p-6 sm:p-8">
+              <OtpVerificationStep
+                email={otpEmail}
+                type={otpType}
+                title={otpType === 'signup' ? 'Verify your email address' : 'Check your email'}
+                description={
+                  otpType === 'signup'
+                    ? `We sent a verification code to ${otpEmail}. Enter it below to continue.`
+                    : `We sent a sign-in link to ${otpEmail}. Click the link in your email, or enter the 6-digit code below if your email includes one.`
+                }
+                onVerify={async (token, otpCaptchaToken) => {
+                  const result = await verifyOtp(
+                    otpEmail,
+                    token,
+                    otpType,
+                    otpCaptchaToken
+                  )
+                  if (otpType === 'signup' && !result?.session) {
+                    toast.success('Email verified! You can now sign in with your password.')
+                    setAuthMode('password')
+                    setOtpStep('request')
+                    return
+                  }
+                  setIsSuccess(true)
+                  toast.success(
+                    otpType === 'signup'
+                      ? 'Email verified & signed in!'
+                      : 'Signed in successfully!'
+                  )
+                  const destination = result?.isSuperAdmin ? '/admin' : from
+                  setTimeout(() => navigate(destination, { replace: true }), 600)
                 }}
-              >
-                {isEmailVerificationError && (
-                  <div className="pt-2 border-t border-destructive/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-                    <span className="text-[11px] text-muted-foreground">
-                      Check your Spam folder or request a new confirmation link:
-                    </span>
+                onResend={(otpCaptchaToken) =>
+                  resendOtp(otpEmail, otpType, otpCaptchaToken)
+                }
+                onBack={() => {
+                  setOtpStep('request')
+                  if (otpType === 'signup') {
+                    setAuthMode('password')
+                  }
+                }}
+                backLabel={otpType === 'signup' ? 'Back to Sign In' : 'Use a different email'}
+              />
+            </CardContent>
+          ) : (
+            <>
+              {/* Auth Mode Switcher: Password vs Email OTP */}
+              <div className="px-6 sm:px-8 pt-6">
+                <div
+                  role="tablist"
+                  aria-label="Sign-in method"
+                  className="grid grid-cols-2 p-1 rounded-lg bg-muted/70 border border-border/60 text-xs font-medium"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={authMode === 'password'}
+                    onClick={() => handleModeSwitch('password')}
+                    className={`py-1.5 px-3 rounded-md transition-all ${
+                      authMode === 'password'
+                        ? 'bg-background text-foreground shadow-sm'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    Password
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={authMode === 'otp'}
+                    onClick={() => handleModeSwitch('otp')}
+                    className={`py-1.5 px-3 rounded-md transition-all ${
+                      authMode === 'otp'
+                        ? 'bg-background text-foreground shadow-sm'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    Email Link / OTP
+                  </button>
+                </div>
+              </div>
+
+              {authMode === 'otp' ? (
+                <form onSubmit={handleOtpSubmit(onOtpRequestSubmit)} noValidate>
+                  <CardContent className="p-6 sm:p-8 pt-5 space-y-4">
+                    <AuthCooldownBanner
+                      error={authError}
+                      retryAfterSeconds={cooldownSeconds}
+                      onCooldownEnd={() => {
+                        setCooldownSeconds(0)
+                        setAuthError(null)
+                      }}
+                    />
+
+                    <div className="space-y-1.5">
+                      <Label htmlFor="otp-login-email">Work Email</Label>
+                      <Input
+                        id="otp-login-email"
+                        type="email"
+                        autoComplete="email"
+                        placeholder="sarah@acme.inc"
+                        leftIcon={Mail}
+                        disabled={isLoading || isSuccess}
+                        error={otpErrors.email?.message}
+                        {...registerOtp('email')}
+                      />
+                      <p className="text-[11px] text-muted-foreground leading-relaxed">
+                        We&apos;ll email a one-time sign-in link (or 6-digit code) so you can sign in without a password.
+                      </p>
+                    </div>
+
+                    <TurnstileCaptchaWidget
+                      visible={captchaRequired}
+                      onVerify={(token) => setCaptchaToken(token)}
+                      onExpire={() => setCaptchaToken('')}
+                    />
+
                     <Button
-                      type="button"
-                      variant="outline"
-                      size="xs"
-                      isLoading={isResending}
-                      onClick={handleResendVerification}
-                      className="shrink-0 text-foreground border-destructive/30 hover:bg-destructive/10"
+                      type="submit"
+                      variant="brand"
+                      className="w-full mt-2"
+                      size="default"
+                      isLoading={isLoading}
+                      disabled={isSuccess || cooldownSeconds > 0}
+                      rightIcon={ArrowRight}
                     >
-                      Resend Verification Email
+                      {isLoading ? 'Sending Email...' : 'Send Sign-In Email'}
                     </Button>
-                  </div>
-                )}
-              </AuthCooldownBanner>
+                  </CardContent>
+
+                  <CardFooter className="px-6 py-4 border-t border-border/60 bg-muted/20 flex items-center justify-center text-xs text-muted-foreground">
+                    Don&apos;t have an account yet?{' '}
+                    <Link to="/register" className="ml-1 text-brand font-medium hover:underline">
+                      Create Account
+                    </Link>
+                  </CardFooter>
+                </form>
+              ) : (
+                <form onSubmit={handleSubmit(onSubmit)} noValidate>
+                  <CardContent className="p-6 sm:p-8 pt-5 space-y-4">
+                    {/* Form level error alert & server cooldown countdown */}
+                    <AuthCooldownBanner
+                      error={authError}
+                      retryAfterSeconds={cooldownSeconds}
+                      onCooldownEnd={() => {
+                        setCooldownSeconds(0)
+                        setAuthError(null)
+                      }}
+                    >
+                      {isEmailVerificationError && (
+                        <div className="pt-2 border-t border-destructive/20 flex flex-col gap-2">
+                          <span className="text-[11px] text-muted-foreground">
+                            Enter the 6-digit code from your email or request a new verification email:
+                          </span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Button
+                              type="button"
+                              variant="brand"
+                              size="xs"
+                              onClick={handleOpenSignupOtp}
+                              className="shrink-0"
+                            >
+                              Enter 6-Digit Code
+                            </Button>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="xs"
+                              isLoading={isResending}
+                              onClick={handleResendVerification}
+                              className="shrink-0 text-foreground border-destructive/30 hover:bg-destructive/10"
+                            >
+                              Resend Verification Email
+                            </Button>
+                          </div>
+                        </div>
+                      )}
+                    </AuthCooldownBanner>
 
               {/* Success alert */}
               {isSuccess && (
@@ -285,6 +516,9 @@ export function LoginPage() {
               </Link>
             </CardFooter>
           </form>
+              )}
+            </>
+          )}
         </Card>
 
         {/* Security badge footer */}

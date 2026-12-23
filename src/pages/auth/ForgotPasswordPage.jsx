@@ -10,7 +10,7 @@ import {
   ArrowLeft,
   CheckCircle2,
   AlertCircle,
-  KeyRound
+  RefreshCw,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { forgotPasswordSchema } from '@/utils/validators'
@@ -123,19 +123,46 @@ export function ForgotPasswordPage() {
               </p>
 
               <div className="pt-3 space-y-2">
-                <Link to="/reset-password" className="block w-full">
-                  <Button variant="brand" className="w-full" rightIcon={KeyRound}>
-                    Proceed to Reset Password Page
-                  </Button>
-                </Link>
+                <Button
+                  type="button"
+                  variant="brand"
+                  className="w-full"
+                  isLoading={isLoading}
+                  disabled={cooldownSeconds > 0}
+                  leftIcon={RefreshCw}
+                  onClick={async () => {
+                    setIsLoading(true)
+                    try {
+                      await resetPassword(submittedEmail, captchaToken || undefined)
+                      toast.success('Recovery link resent!', {
+                        description: `Check ${submittedEmail} (including Spam) for the reset link.`,
+                      })
+                    } catch (err) {
+                      toast.error('Could not resend link', {
+                        description: err.message,
+                      })
+                    } finally {
+                      setIsLoading(false)
+                    }
+                  }}
+                >
+                  Resend Recovery Link
+                </Button>
 
                 <Button
+                  type="button"
                   variant="outline"
                   className="w-full"
                   onClick={() => setIsSubmitted(false)}
                 >
                   Try another email address
                 </Button>
+
+                <Link to="/login" className="block w-full pt-1">
+                  <Button variant="ghost" className="w-full" leftIcon={ArrowLeft}>
+                    Back to Sign In
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           ) : (

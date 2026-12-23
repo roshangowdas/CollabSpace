@@ -1,5 +1,4 @@
 import React from 'react'
-import { motion } from 'framer-motion'
 import {
   MessageSquare,
   Kanban,
@@ -9,52 +8,103 @@ import {
   Users,
   Bell,
   Lock,
-  ArrowRight
+  PenTool,
 } from 'lucide-react'
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, Badge } from '@/components/ui'
+import { FanHover } from '@/components/ui/fan-hover'
 
-const FEATURES = [
+const FEATURE_STACKS = [
   {
-    icon: Kanban,
-    title: 'Kanban Sprint Boards',
-    description:
-      'Organize backlogs, set priorities, and track deadlines with drag-and-drop boards that update live for your entire team.',
-    badge: 'Task Tracking',
+    id: 'execution',
+    label: 'Execution & Planning',
+    subtitle: 'Hover to fan out',
+    cards: [
+      {
+        id: 'kanban',
+        icon: Kanban,
+        title: 'Kanban Sprint Boards',
+        description:
+          'Organize backlogs, set priorities, and track deadlines with drag-and-drop boards that update live for your entire team.',
+        badge: 'Task Tracking',
+      },
+      {
+        id: 'alerts',
+        icon: Bell,
+        title: 'Unified Activity & Alerts',
+        description:
+          'Stay on top of task assignments, mentions, and project milestones without digging through noisy email threads.',
+        badge: 'Smart Inbox',
+      },
+      {
+        id: 'whiteboards',
+        icon: PenTool,
+        title: 'Infinite Whiteboards',
+        description:
+          'Sketch system architecture, wireframes, and sprint retrospectives together on a real-time collaborative canvas.',
+        badge: 'Visual Canvas',
+      },
+    ],
   },
   {
-    icon: MessageSquare,
-    title: 'Real-Time Team Chat',
-    description:
-      'Keep conversations organized by project and topic with instant messages, threads, reactions, and live teammate presence.',
-    badge: 'Instant Sync',
+    id: 'collaboration',
+    label: 'Real-Time Collaboration',
+    subtitle: 'Hover to fan out',
+    cards: [
+      {
+        id: 'chat',
+        icon: MessageSquare,
+        title: 'Real-Time Team Chat',
+        description:
+          'Keep conversations organized by project and topic with instant messages, threads, reactions, and live teammate presence.',
+        badge: 'Instant Sync',
+      },
+      {
+        id: 'docs',
+        icon: FileText,
+        title: 'Live Co-Authored Docs',
+        description:
+          'Write meeting notes, project specs, and team playbooks together in real time—linked directly to your active tasks.',
+        badge: 'Unified Docs',
+      },
+      {
+        id: 'presence',
+        icon: Zap,
+        title: 'Live Presence & Cursors',
+        description:
+          'See who is online, viewing a project, or actively editing a document with sub-second WebSocket presence updates.',
+        badge: 'Realtime WS',
+      },
+    ],
   },
   {
-    icon: FileText,
-    title: 'Live Co-Authored Docs',
-    description:
-      'Write meeting notes, project specs, and team playbooks together in real time—linked directly to your active tasks.',
-    badge: 'Unified Docs',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Workspace Data Isolation',
-    description:
-      'Keep every organization’s projects, files, and conversations strictly private with verified server-side access controls.',
-    badge: 'Privacy First',
-  },
-  {
-    icon: Users,
-    title: 'Role-Based Permissions',
-    description:
-      'Assign Owner, Admin, Member, or Guest roles in seconds so every collaborator has the exact access they need.',
-    badge: 'Access Control',
-  },
-  {
-    icon: Bell,
-    title: 'Unified Activity & Alerts',
-    description:
-      'Stay on top of task assignments, mentions, and project milestones without digging through noisy email threads.',
-    badge: 'Smart Inbox',
+    id: 'security',
+    label: 'Security & Governance',
+    subtitle: 'Hover to fan out',
+    cards: [
+      {
+        id: 'isolation',
+        icon: ShieldCheck,
+        title: 'Workspace Data Isolation',
+        description:
+          'Keep every organization’s projects, files, and conversations strictly private with verified server-side access controls.',
+        badge: 'Privacy First',
+      },
+      {
+        id: 'rbac',
+        icon: Users,
+        title: 'Role-Based Permissions',
+        description:
+          'Assign Owner, Admin, Developer, Designer, or Member roles in seconds so every collaborator has exact access.',
+        badge: 'Access Control',
+      },
+      {
+        id: 'auth-guard',
+        icon: Lock,
+        title: 'Auth Guard & Verification',
+        description:
+          'Protect every workspace with email verification, password recovery, rate limiting, and Edge Function security.',
+        badge: 'Zero Trust',
+      },
+    ],
   },
 ]
 
@@ -73,45 +123,11 @@ export function FeatureOverview() {
           </h2>
 
           <p className="text-sm sm:text-base text-[#585855] leading-relaxed">
-            Replace scattered chats, spreadsheets, and docs. CollabSpace brings your team&apos;s daily work into one focused workspace.
+            Replace scattered chats, spreadsheets, and docs. Hover any stack below to fan open CollabSpace&apos;s core capabilities.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {FEATURES.map((feat, index) => {
-            const Icon = feat.icon
-            return (
-              <motion.div
-                key={feat.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: index * 0.05 }}
-              >
-                <Card className="h-full rounded-2xl border border-[#D8D4C5] bg-[#FAF9EE] hover:border-[#18181B] hover:-translate-y-0.5 transition-all duration-200 shadow-sm">
-                  <CardHeader className="p-6 pb-3 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E4CBF8] border border-[#18181B] text-[#18181B]">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <Badge variant="outline" size="sm" className="font-mono text-[10px] border-[#D8D4C5] bg-[#EFECE0] text-[#585855]">
-                        {feat.badge}
-                      </Badge>
-                    </div>
-
-                    <CardTitle className="text-base font-bold tracking-tight text-[#18181B] pt-1">
-                      {feat.title}
-                    </CardTitle>
-                  </CardHeader>
-
-                  <CardContent className="p-6 pt-0 text-xs sm:text-sm text-[#585855] leading-relaxed">
-                    {feat.description}
-                  </CardContent>
-                </Card>
-              </motion.div>
-            )
-          })}
-        </div>
+        <FanHover stacks={FEATURE_STACKS} />
       </div>
     </section>
   )

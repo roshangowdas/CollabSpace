@@ -108,6 +108,22 @@ export const forgotPasswordSchema = z.object({
     .email('Please enter a valid work email address'),
 })
 
+export const otpLoginRequestSchema = z.object({
+  email: z
+    .string()
+    .min(1, 'Email address is required')
+    .email('Please enter a valid work email address'),
+})
+
+export const otpVerifySchema = z.object({
+  token: z
+    .string()
+    .trim()
+    .min(6, 'Please enter the 6-digit verification code')
+    .max(8, 'Verification code must be 6 to 8 digits')
+    .regex(/^\d{6,8}$/, 'Verification code must contain digits only'),
+})
+
 export const resetPasswordSchema = z
   .object({
     password: z

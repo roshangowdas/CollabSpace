@@ -4,6 +4,9 @@ import { supabase, isSupabaseConfigured } from '@/integrations/supabase'
 import {
   signInWithPassword,
   signUp,
+  sendLoginOtp as authSendLoginOtp,
+  verifyOtpCode,
+  resendOtpCode,
   signOut as authSignOut,
   resetPasswordForEmail,
   updatePassword as authUpdatePassword,
@@ -174,6 +177,8 @@ export function AuthProvider({ children }) {
           ])
         }
       } else if (event === 'PASSWORD_RECOVERY') {
+        setSession(currentSession)
+        setUser(currentSession?.user || null)
         toast.info('Password recovery mode active', {
           description: 'Please set your new password below.',
         })
@@ -259,6 +264,76 @@ export function AuthProvider({ children }) {
       details: { method: 'password' },
     })
     return { ...data, isSuperAdmin: isAdmin }
+  }
+
+  /**
+   * 2b. Send a login OTP code to email
+   */
+  const sendLoginOtp = async (email, captchaToken) => {
+    if (!isSupabaseConfigured) {
+      return {
+        success: true,
+        message: 'Demo mode: enter any 6-digit code (e.g. 123456) to continue.',
+      }
+    }
+
+    return await authSendLoginOtp({ email, shouldCreateUser: false, captchaToken })
+  }
+
+  /**
+   * 2c. Verify an OTP code (signup confirmation or email login)
+   */
+  const verifyOtp = async (email, token, type = 'email', captchaToken) => {
+    if (!isSupabaseConfigured) {
+      loginAsDemo('Owner')
+      return {
+        user: { id: 'demo-user', email },
+        session: { access_token: 'demo-token' },
+        isSuperAdmin: false,
+      }
+    }
+
+    try {
+      localStorage.removeItem('collabspace-demo-session')
+      localStorage.removeItem('collabspace_current_workspace_id')
+    } catch {
+      // Ignore
+    }
+
+    const data = await verifyOtpCode({ email, token, type, captchaToken })
+    setIsDemoUser(false)
+
+    if (data?.session && data?.user) {
+      setSession(data.session)
+      setUser(data.user)
+      const [, isAdmin] = await Promise.all([
+        loadProfile(data.user),
+        checkSuperAdminStatus(data.user),
+      ])
+      logUserActivity({
+        action: type === 'signup' ? 'email_verified' : 'login',
+        entityType: 'session',
+        entityId: data.user.id,
+        entityTitle: data.user.email || email,
+        details: { method: type === 'signup' ? 'signup_otp' : 'email_otp' },
+      })
+      return { ...data, isSuperAdmin: isAdmin }
+    }
+
+    return { ...data, isSuperAdmin: false }
+  }
+
+  /**
+   * 2d. Resend an OTP code (signup or email login)
+   */
+  const resendOtp = async (email, type = 'signup', captchaToken) => {
+    if (!isSupabaseConfigured) {
+      return { success: true }
+    }
+    if (type === 'email') {
+      return await authSendLoginOtp({ email, shouldCreateUser: false, captchaToken })
+    }
+    return await resendOtpCode({ email, type, captchaToken })
   }
 
   /**
@@ -440,6 +515,9 @@ export function AuthProvider({ children }) {
     isSuperAdmin,
     login,
     register,
+    sendLoginOtp,
+    verifyOtp,
+    resendOtp,
     logout,
     resetPassword,
     updateUserPassword,

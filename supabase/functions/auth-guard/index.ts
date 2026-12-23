@@ -29,6 +29,7 @@ type EndpointName =
   | 'signup'
   | 'forgot_password'
   | 'password_reset'
+  | 'otp_send'
   | 'otp_verify'
   | 'otp_resend'
   | 'email_verification_resend'
@@ -82,6 +83,14 @@ function getPolicies(): Record<EndpointName, RatePolicy> {
     password_reset: {
       accountMax: 5,
       ipMax: 10,
+      windowSeconds,
+      blockSeconds,
+      captchaThreshold: 3,
+      countMode: 'attempts',
+    },
+    otp_send: {
+      accountMax: getEnvInt('AUTH_OTP_SEND_MAX_REQUESTS', 3),
+      ipMax: getEnvInt('AUTH_OTP_SEND_IP_MAX_REQUESTS', 6),
       windowSeconds,
       blockSeconds,
       captchaThreshold: 3,
@@ -539,6 +548,33 @@ serve(async (req) => {
         return jsonResponse({ error: 'Unable to process your request. Please try again.' }, 400)
       }
       return jsonResponse({ user: data.user }, 200)
+    }
+
+    if (endpoint === 'otp_send') {
+      if (!rawEmail) {
+        return jsonResponse({ error: 'Unable to process your request. Please try again.' }, 400)
+      }
+      const shouldCreateUser = Boolean(body.shouldCreateUser)
+      await anonClient.auth.signInWithOtp({
+        email: rawEmail,
+        options: { shouldCreateUser },
+      })
+
+      await logSecurityEvent(adminClient, {
+        eventType: 'otp_send_request',
+        endpoint,
+        accountHash,
+        ipHash,
+        severity: 'info',
+      })
+
+      return jsonResponse(
+        {
+          success: true,
+          message: 'If an account exists for this email, a verification code has been sent.',
+        },
+        200
+      )
     }
 
     if (endpoint === 'otp_verify') {

@@ -12,12 +12,17 @@ import {
   ShieldCheck,
   CheckCircle2,
   AlertCircle,
-  Sparkles
+  Sparkles,
+  RefreshCw,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { registerSchema } from '@/utils/validators'
 import { useAuth } from '@/hooks/useAuth'
-import { AuthCooldownBanner, TurnstileCaptchaWidget } from '@/components/auth'
+import {
+  AuthCooldownBanner,
+  TurnstileCaptchaWidget,
+  OtpVerificationStep,
+} from '@/components/auth'
 import {
   Button,
   Input,
@@ -31,13 +36,16 @@ import {
 
 export function RegisterPage() {
   const navigate = useNavigate()
-  const { register: authRegister, isConfigured, loginAsDemo } = useAuth()
+  const { register: authRegister, verifyOtp, resendOtp, isConfigured, loginAsDemo } = useAuth()
   const [isLoading, setIsLoading] = useState(false)
   const [formError, setFormError] = useState(null)
   const [cooldownSeconds, setCooldownSeconds] = useState(0)
   const [captchaRequired, setCaptchaRequired] = useState(false)
   const [captchaToken, setCaptchaToken] = useState('')
   const [isSuccess, setIsSuccess] = useState(false)
+  const [pendingVerificationEmail, setPendingVerificationEmail] = useState(null)
+  const [showOtpEntry, setShowOtpEntry] = useState(false)
+  const [isResendingEmail, setIsResendingEmail] = useState(false)
 
   const {
     register,
@@ -76,17 +84,28 @@ export function RegisterPage() {
         return
       }
 
-      await authRegister(values.email, values.password, values.fullName, captchaToken || undefined)
-      setIsSuccess(true)
+      const result = await authRegister(
+        values.email,
+        values.password,
+        values.fullName,
+        captchaToken || undefined
+      )
       setCooldownSeconds(0)
       setCaptchaRequired(false)
-      toast.success('Account created successfully!', {
-        description: 'Please check your email inbox to confirm your account or sign in.',
-      })
 
+      if (result?.needsEmailVerification || !result?.session) {
+        setPendingVerificationEmail(values.email.trim().toLowerCase())
+        toast.success('Account created! Check your email', {
+          description: 'Enter the 6-digit verification code or click the link we sent to your inbox.',
+        })
+        return
+      }
+
+      setIsSuccess(true)
+      toast.success('Account created successfully!')
       setTimeout(() => {
-        navigate('/login')
-      }, 1500)
+        navigate('/dashboard', { replace: true })
+      }, 1000)
     } catch (err) {
       setFormError(err.message || 'Unable to process your request. Please try again.')
       if (err.retryAfterSeconds > 0) {
@@ -135,7 +154,117 @@ export function RegisterPage() {
 
         {/* Main Registration Card */}
         <Card className="border-border/80 shadow-elevated bg-card">
-          {isSuccess ? (
+          {pendingVerificationEmail ? (
+            <CardContent className="p-6 sm:p-8">
+              {showOtpEntry ? (
+                <OtpVerificationStep
+                  email={pendingVerificationEmail}
+                  type="signup"
+                  onVerify={async (token, otpCaptchaToken) => {
+                    const res = await verifyOtp(
+                      pendingVerificationEmail,
+                      token,
+                      'signup',
+                      otpCaptchaToken
+                    )
+                    if (res?.session) {
+                      toast.success('Email verified! Welcome to CollabSpace.')
+                      setTimeout(() => navigate('/dashboard', { replace: true }), 600)
+                    } else {
+                      toast.success('Email verified! You can now sign in.')
+                      setTimeout(() => navigate('/login', { replace: true }), 800)
+                    }
+                  }}
+                  onResend={(otpCaptchaToken) =>
+                    resendOtp(pendingVerificationEmail, 'signup', otpCaptchaToken)
+                  }
+                  onBack={() => setShowOtpEntry(false)}
+                  backLabel="Back to confirmation link"
+                  footerNote={
+                    <span>
+                      Already clicked the confirmation link in your email?{' '}
+                      <Link to="/login" className="text-brand font-medium hover:underline">
+                        Proceed to Sign In
+                      </Link>
+                    </span>
+                  }
+                />
+              ) : (
+                <div className="text-center space-y-5">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand">
+                    <Mail className="h-6 w-6" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <h2 className="text-lg font-semibold tracking-tight">
+                      Verify your email before signing in
+                    </h2>
+                    <p className="text-xs text-muted-foreground leading-relaxed max-w-sm mx-auto">
+                      We sent a confirmation link to{' '}
+                      <span className="font-medium text-foreground">{pendingVerificationEmail}</span>.
+                      Click the link in your inbox (or Spam folder) to activate your account.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2.5 pt-1">
+                    <Button
+                      type="button"
+                      variant="brand"
+                      className="w-full"
+                      onClick={() => navigate('/login')}
+                      rightIcon={ArrowRight}
+                    >
+                      Proceed to Sign In
+                    </Button>
+
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="w-full"
+                      isLoading={isResendingEmail}
+                      leftIcon={RefreshCw}
+                      onClick={async () => {
+                        setIsResendingEmail(true)
+                        try {
+                          await resendOtp(pendingVerificationEmail, 'signup')
+                          toast.success('Verification email resent!', {
+                            description: `Check ${pendingVerificationEmail} (including Spam).`,
+                          })
+                        } catch (err) {
+                          toast.error('Could not resend email', {
+                            description: err.message,
+                          })
+                        } finally {
+                          setIsResendingEmail(false)
+                        }
+                      }}
+                    >
+                      Resend Verification Email
+                    </Button>
+                  </div>
+
+                  <div className="pt-2 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPendingVerificationEmail(null)
+                        setShowOtpEntry(false)
+                      }}
+                      className="hover:text-foreground hover:underline"
+                    >
+                      Use a different email
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowOtpEntry(true)}
+                      className="text-brand font-medium hover:underline"
+                    >
+                      Have a 6-digit code?
+                    </button>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          ) : isSuccess ? (
             <CardContent className="p-8 text-center space-y-4">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                 <CheckCircle2 className="h-6 w-6" />

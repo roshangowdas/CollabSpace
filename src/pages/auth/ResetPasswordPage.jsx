@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import React, { useEffect, useState } from 'react'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { motion } from 'framer-motion'
@@ -27,10 +27,25 @@ import {
 
 export function ResetPasswordPage() {
   const navigate = useNavigate()
-  const { updateUserPassword } = useAuth()
+  const location = useLocation()
+  const { updateUserPassword, logout, isAuthenticated, isLoading: isAuthLoading, isConfigured } = useAuth()
   const [isLoading, setIsLoading] = useState(false)
   const [formError, setFormError] = useState(null)
   const [isSuccess, setIsSuccess] = useState(false)
+
+  // Detect expired/invalid recovery link errors in URL query/hash
+  useEffect(() => {
+    const hashParams = new URLSearchParams(location.hash.replace(/^#/, ''))
+    const searchParams = new URLSearchParams(location.search)
+    const errDesc =
+      hashParams.get('error_description') ||
+      searchParams.get('error_description') ||
+      hashParams.get('error') ||
+      searchParams.get('error')
+    if (errDesc) {
+      setFormError(decodeURIComponent(errDesc.replace(/\+/g, ' ')))
+    }
+  }, [location.hash, location.search])
 
   const {
     register,
@@ -55,6 +70,11 @@ export function ResetPasswordPage() {
 
     try {
       await updateUserPassword(values.password)
+      try {
+        await logout()
+      } catch {
+        // Non-blocking sign-out so user can sign in with their new password
+      }
 
       setIsSuccess(true)
       toast.success('Password updated successfully!', {
@@ -62,7 +82,7 @@ export function ResetPasswordPage() {
       })
 
       setTimeout(() => {
-        navigate('/login')
+        navigate('/login', { replace: true })
       }, 1500)
     } catch (err) {
       setFormError(err.message || 'Failed to update password. Reset token may have expired.')
@@ -127,6 +147,22 @@ export function ResetPasswordPage() {
           ) : (
             <form onSubmit={handleSubmit(onSubmit)} noValidate>
               <CardContent className="p-6 sm:p-8 space-y-4">
+                {isConfigured && !isAuthLoading && !isAuthenticated && !formError && (
+                  <div className="flex items-start gap-2.5 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs text-amber-800 dark:text-amber-300">
+                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <span className="font-semibold">Recovery Link Required</span>
+                      <p className="leading-relaxed">
+                        Please open this page from the password reset link sent to your email. If your link expired,{' '}
+                        <Link to="/forgot-password" className="underline font-medium">
+                          request a new recovery email
+                        </Link>
+                        .
+                      </p>
+                    </div>
+                  </div>
+                )}
+
                 {formError && (
                   <div className="flex items-start gap-2.5 p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-xs text-destructive animate-in fade-in-50">
                     <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />

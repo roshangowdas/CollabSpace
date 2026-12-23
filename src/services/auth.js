@@ -246,6 +246,53 @@ export async function signInWithPassword(emailOrObj, password) {
 }
 
 /**
+ * Sends a one-time verification code (OTP) to the user's email for passwordless sign-in.
+ * Enforces rate limiting and optional Turnstile CAPTCHA via `auth-guard`.
+ *
+ * @param {{ email: string, shouldCreateUser?: boolean, captchaToken?: string }} params
+ */
+export async function sendLoginOtp({ email, shouldCreateUser = false, captchaToken } = {}) {
+  if (!email) throw new Error('Email address is required.')
+  const cleanEmail = email.trim().toLowerCase()
+
+  if (!isSupabaseConfigured) {
+    throw new Error('Supabase credentials are not configured in .env.')
+  }
+
+  consumeRateLimit(`auth:otp_send:${cleanEmail}`, RATE_LIMIT_PRESETS.OTP_SEND)
+
+  const guard = await callAuthGuard({
+    action: 'otp_send',
+    email: cleanEmail,
+    shouldCreateUser,
+    captchaToken,
+  })
+
+  if (guard.handled) {
+    return guard.data
+  }
+
+  try {
+    const { data, error } = await supabase.auth.signInWithOtp({
+      email: cleanEmail,
+      options: {
+        shouldCreateUser,
+      },
+    })
+
+    if (error) throw error
+    return {
+      success: true,
+      message: 'If an account exists for this email, a verification code has been sent.',
+      data,
+    }
+  } catch (err) {
+    if (err instanceof AuthGuardError) throw err
+    throw new Error(toSafeAuthMessage(err, 'otp'))
+  }
+}
+
+/**
  * Verifies an OTP code (email / signup / recovery) with brute-force protection.
  *
  * @param {{ email: string, token: string, type?: 'email' | 'signup' | 'recovery', captchaToken?: string }} params

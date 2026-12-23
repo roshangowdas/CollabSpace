@@ -44,7 +44,8 @@ export const RATE_LIMIT_PRESETS = {
   // OTP verification: max 5 attempts per 15 minutes
   OTP_VERIFY: { maxRequests: 5, windowMs: 15 * 60 * 1000, label: 'OTP verification' },
 
-  // OTP resend / verification resend: max 3 requests per 15 minutes
+  // OTP send / resend: max 3 requests per 15 minutes
+  OTP_SEND: { maxRequests: 3, windowMs: 15 * 60 * 1000, label: 'OTP request' },
   OTP_RESEND: { maxRequests: 3, windowMs: 15 * 60 * 1000, label: 'OTP resend' },
 
   // Invitations dispatch: max 10 invitations per 60 seconds

@@ -1,8 +1,9 @@
 import React from 'react'
 import { useSEO } from '@/hooks'
+import { ParallaxComponent } from '@/components/ui/parallax-scrolling'
 import {
   LandingNavbar,
-  HeroSection,
+  InteractivePlatformShowcase,
   FeatureOverview,
   HowItWorks,
   CollaborationBenefits,
@@ -25,8 +26,17 @@ export function HomePage() {
       <LandingNavbar />
 
       <main className="flex-1">
-        {/* 2, 3, 4. Hero Section with headline, description, Get Started & Explore Features */}
-        <HeroSection />
+        {/* 2. CollabSpace Parallax Hero */}
+        <ParallaxComponent
+          title="CollabSpace"
+          eyebrow="COLLABSPACE FOR MODERN TEAMS"
+          subtitle="Plan sprints, chat in real time, co-edit documents, and sketch ideas in one calm, connected workspace — built for teams that move fast."
+          ctaLabel="Get started free"
+          ctaHref="/register"
+        />
+
+        {/* 3. Live Telemetry, Interactive Workspace Explorer & Security Pillars */}
+        <InteractivePlatformShowcase />
 
         {/* 5. Feature overview */}
         <FeatureOverview />
