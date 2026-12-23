@@ -64,7 +64,7 @@ function Footerdemo() {
               <Input
                 type="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
                 placeholder="Enter your work email"
                 className="pr-12 backdrop-blur-sm"
               />

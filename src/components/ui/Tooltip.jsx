@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/utils/cn'
 
-export function Tooltip({ children, content, position = 'top', className }) {
+export function Tooltip({ children, content, position = 'top', className = '' }) {
   const [isVisible, setIsVisible] = useState(false)
 
   const positionClasses = {
